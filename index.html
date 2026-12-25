@@ -17,7 +17,22 @@ main{margin-top:-38px;position:relative;padding-bottom:45px}.panel{background:#f
 .compare{margin-top:20px}.card{border:1px solid var(--line);background:#fbfcfe;border-radius:16px;padding:18px}.card.new{background:#effaf6;border-color:#cceee2}.card h3{font-size:15px;margin:0 0 3px}.card small{color:var(--muted)}.amount{font-size:30px;font-weight:700;margin:7px 0;color:#30445c}.new .amount{color:#087e65}.rowline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e6edf3;padding:7px 0;font-size:12px}.rowline span{color:#687b90}.result{margin-top:18px;background:linear-gradient(120deg,#10243a,#17476b);color:white;border-radius:16px;padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.result .amount{color:#fff;font-size:34px}.result small{color:#c6d8e9}.actions{justify-content:flex-start;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 17px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f7;color:#34475e}.notice{font-size:11px;color:#718096;margin-top:14px}
 .services{padding:48px 0 15px}.center{text-align:center}.center h2{margin:6px 0}.center p{color:var(--muted);font-size:13px;margin:0 0 22px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.service i{font-size:22px;color:var(--blue)}.service h3{font-size:15px;margin:7px 0 3px}.service p{font-size:12px;color:var(--muted);margin:0 0 10px}.service a{color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
 .contact{margin-top:25px;background:linear-gradient(110deg,#0b987e,#087b80);border-radius:17px;padding:22px;color:#fff}.contact h3{margin:0}.contact p{font-size:12px;color:#d9f5ee;margin:3px 0 0}.contact a{background:#fff;color:#087b70;border-radius:9px;padding:9px 13px;text-decoration:none;font-size:12px;font-weight:700}
-footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size:11px}
+footer{background:#10243a;color:#c4d2e0;text-align:center;padding:22px 15px;font-size:11px}
+.site-footer{margin-top:0}
+.footer-stats{width:min(620px,100%);margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.footer-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff09}
+.footer-stat i{font-size:17px;color:#68dfd0}
+.footer-stat strong{font-size:20px;color:#fff;line-height:1.5;font-variant-numeric:tabular-nums}
+.footer-stat span{font-size:10px;color:#c4d2e0}
+.footer-status{font-size:9px;color:#93a8bc;margin-bottom:12px}
+.footer-copy{border-top:1px solid #ffffff18;padding-top:12px}
+.more-wrap{position:relative;display:inline-block;margin-right:12px}
+.more-button{border:1px solid #ffffff45;background:#ffffff12;color:#fff;border-radius:10px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.more-menu{display:none;position:absolute;top:calc(100% + 9px);left:0;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:0 12px 30px #06182c30;z-index:20}
+.more-menu.open{display:block}
+.more-menu a,.more-menu .empty{display:block;padding:9px 11px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:12px;white-space:nowrap}
+.more-menu a:hover{background:#f1f5fa}
+.more-menu .empty{color:var(--muted)}
 
 /* Visitor analytics */
 .visitor-panel{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #18324e0a}
@@ -37,7 +52,12 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 </head>
 <body>
 <div class="top"><div class="container"><span><i class="bi bi-lightning-charge-fill"></i> حاسبة تقديرية لفاتورة الكهرباء</span><span>خدمات إلكترونية وتصميم رقمي</span></div></div>
-<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a></div></nav><div class="hero"><span class="pill">احسبها بسهولة ووضوح</span><h1>حاسبة فاتورة الكهرباء<br>وخدماتك الرقمية في مكان واحد</h1><p>أدخل استهلاكك وسعة القاطع وعدد أيام الفاتورة لمقارنة التعرفة القديمة والجديدة، مع ضريبة القيمة المضافة.</p></div></div></header>
+<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a><div class="more-wrap">
+  <button type="button" class="more-button" id="moreButton" aria-expanded="false"><i class="bi bi-grid"></i> المزيد <i class="bi bi-chevron-down"></i></button>
+  <div class="more-menu" id="moreMenu">
+    <span class="empty">لا توجد صفحات إضافية حالياً</span>
+  </div>
+</div></div></nav><div class="hero"><span class="pill">احسبها بسهولة ووضوح</span><h1>حاسبة فاتورة الكهرباء<br>وخدماتك الرقمية في مكان واحد</h1><p>أدخل استهلاكك وسعة القاطع وعدد أيام الفاتورة لمقارنة التعرفة القديمة والجديدة، مع ضريبة القيمة المضافة.</p></div></div></header>
 <main class="container">
 <section class="panel" id="calculator">
 <div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> مقارنة الفاتورة القديمة والجديدة</h2><p>تتحدث النتائج مباشرة عند تغيير أي قيمة.</p></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">حسب القطاع المحدد</span></div>
@@ -55,18 +75,6 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 <div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
 <p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
 </section>
-<section class="visitor-panel" aria-label="إحصائيات زوار الموقع">
-  <div class="visitor-head">
-    <div><h2><i class="bi bi-graph-up-arrow" style="color:#2463eb"></i> إحصائيات الموقع</h2><p>تُحدّث تلقائياً أثناء استخدام الصفحة</p></div>
-    <span class="pill" style="background:#eafaf5;color:#087e65;border:0">إحصائيات مباشرة</span>
-  </div>
-  <div class="visitor-grid">
-    <div class="visitor-stat"><i class="bi bi-people"></i><strong id="activeVisitors">—</strong><span>المتواجدون الآن</span></div>
-    <div class="visitor-stat"><i class="bi bi-person-check"></i><strong id="uniqueVisitors">—</strong><span>إجمالي الزوار</span></div>
-    <div class="visitor-stat"><i class="bi bi-eye"></i><strong id="totalVisits">—</strong><span>إجمالي الزيارات</span></div>
-  </div>
-  <div class="visitor-status" id="visitorStatus" role="status">جارٍ الاتصال بخدمة الإحصائيات…</div>
-</section>
 <section class="services" id="services"><div class="center"><span style="color:#2463eb;font-weight:700;font-size:12px">خدمات إلكترونية عامة</span><h2>ننجز لك خدماتك بكل سهولة</h2><p>خدمات رقمية ومساندة للأفراد، مع اهتمام بالتنسيق وجودة التنفيذ.</p></div>
 <div class="service-grid">
 <article class="service"><i class="bi bi-file-earmark-person"></i><h3>إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
@@ -78,7 +86,15 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 </div>
 <div class="contact"><div><h3>تحتاج خدمة؟ تواصل معنا</h3><p>للطلب والاستفسار عبر واتساب أو الاتصال.</p></div><div class="contact-actions"><a href="https://wa.me/966538243481" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> واتساب 0538243481</a><a href="tel:0538243481"><i class="bi bi-telephone"></i> اتصال</a></div></div>
 </section></main>
-<footer>© <span id="year"></span> حاسبتي — جميع الحقوق محفوظة</footer>
+<footer class="site-footer">
+  <div class="footer-stats" aria-label="إحصائيات زوار الموقع">
+    <div class="footer-stat"><i class="bi bi-people"></i><strong id="activeVisitors">—</strong><span>المتواجدون الآن</span></div>
+    <div class="footer-stat"><i class="bi bi-person-check"></i><strong id="uniqueVisitors">—</strong><span>إجمالي الزوار</span></div>
+    <div class="footer-stat"><i class="bi bi-eye"></i><strong id="totalVisits">—</strong><span>إجمالي الزيارات</span></div>
+  </div>
+  <div id="visitorStatus" class="footer-status" role="status">جارٍ تحميل الإحصائيات…</div>
+  <div class="footer-copy">© <span id="year"></span> حاسبتي — جميع الحقوق محفوظة</div>
+</footer>
 <script>
 (function(){
 'use strict';
@@ -178,5 +194,36 @@ calculate();
   window.setInterval(updateStats, 60000);
 })();
 </script>
+
+<script>
+(function(){
+  'use strict';
+  // أضف الصفحات المستقلة هنا، مثال:
+  // { title: 'حاسبة أخرى', url: 'calculator2.html', icon: 'bi-calculator' }
+  const EXTRA_PAGES = [];
+  const button = document.getElementById('moreButton');
+  const menu = document.getElementById('moreMenu');
+  if (!button || !menu) return;
+  if (EXTRA_PAGES.length) {
+    menu.innerHTML = EXTRA_PAGES.map(page =>
+      '<a href="' + String(page.url).replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '"><i class="bi ' +
+      String(page.icon || 'bi-file-earmark').replace(/[^a-z0-9-]/gi,'') +
+      '"></i> ' + String(page.title).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</a>'
+    ).join('');
+  }
+  button.addEventListener('click', function(event){
+    event.stopPropagation();
+    const open = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function(event){
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
