@@ -137,6 +137,25 @@ footer{padding:18px 12px}
 .simulator-result{margin-top:10px;padding-top:9px;border-top:1px solid #dce7f5;font-size:11px;color:#687b90}
 .simulator-result strong{font-size:17px;color:#087e65;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.usage-simulator{padding:11px}.simulator-result strong{font-size:15px}}
+/* Consumption review and color-coded chart */
+.consumption-review{margin-top:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:13px}
+.review-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.review-top>div:first-child{display:flex;align-items:center;gap:9px}
+.review-kicker{font-size:12px;font-weight:700;color:#40536b;display:flex;align-items:center;gap:6px}
+.review-kicker i{font-size:15px;color:#2563eb}
+.level-badge{font-size:11px;font-weight:700;border-radius:20px;padding:4px 10px}
+.level-low{background:#e8f8ef;color:#16834a}.level-medium{background:#fff6df;color:#a66b00}.level-high{background:#fff0e5;color:#c45b16}.level-very-high{background:#ffebee;color:#c62828}
+.daily-average{text-align:left;display:flex;flex-direction:column;line-height:1.5}
+.daily-average small{font-size:10px;color:#8290a2}.daily-average strong{font-size:14px;color:#24364d;font-variant-numeric:tabular-nums}
+.usage-chart{margin-top:15px}
+.chart-track{height:12px;border-radius:20px;overflow:visible;display:flex;position:relative;background:#edf1f5}
+.chart-track span{height:100%;display:block}.zone-low{width:15%;background:#27ae70;border-radius:20px 0 0 20px}.zone-medium{width:35%;background:#f2c14e}.zone-high{width:30%;background:#f28c45}.zone-very-high{width:20%;background:#e05252;border-radius:0 20px 20px 0}
+.chart-marker{position:absolute;top:50%;left:4.25%;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#17263a;box-shadow:0 1px 5px #17263a55;transform:translate(-50%,-50%);transition:left .18s ease}
+.chart-labels{display:flex;justify-content:space-between;gap:4px;margin-top:8px;font-size:9px;color:#7b8797}
+.review-message{display:flex;align-items:flex-start;gap:7px;margin-top:14px;font-size:12px;font-weight:600;color:#34465d}
+.review-message i{margin-top:3px;color:#16834a}.review-tip{margin-top:6px;padding:9px 11px;border-radius:9px;background:#f5f8fc;color:#65758a;font-size:11px}
+.review-note{display:block;margin-top:8px;font-size:9px;color:#98a2af}
+@media(max-width:600px){.consumption-review{padding:12px}.chart-labels{font-size:8px}.review-top{align-items:flex-start}}
 /* Consistent icon system */
 .bi{display:inline-block;vertical-align:-.12em;line-height:1}
 .nav-links>a{display:inline-flex;align-items:center;gap:5px}
@@ -178,6 +197,19 @@ footer{padding:18px 12px}
   <input id="usageRange" class="usage-range" type="range" min="0" max="20000" step="50" value="850" aria-label="حرّك شريط الاستهلاك">
   <div class="range-labels"><span>0</span><span>20,000 ك.و.س</span></div>
   <div class="simulator-result"><span>فاتورتك الجديدة المتوقعة</span><strong id="simulatedBill">—</strong></div>
+</div>
+<div class="consumption-review" aria-live="polite">
+  <div class="review-top">
+    <div><span class="review-kicker"><i class="bi bi-activity"></i> مراجعة الاستهلاك</span><strong id="usageLevel" class="level-badge level-medium">متوسط</strong></div>
+    <div class="daily-average"><small>متوسط الاستهلاك اليومي</small><strong id="dailyUsage">—</strong></div>
+  </div>
+  <div class="usage-chart" role="img" aria-label="مؤشر مستوى الاستهلاك">
+    <div class="chart-track"><span class="zone-low"></span><span class="zone-medium"></span><span class="zone-high"></span><span class="zone-very-high"></span><i id="usageMarker" class="chart-marker"></i></div>
+    <div class="chart-labels"><span>منخفض</span><span>متوسط</span><span>مرتفع</span><span>مرتفع جداً</span></div>
+  </div>
+  <div class="review-message"><i id="reviewIcon" class="bi bi-check-circle-fill"></i><span id="reviewText">استهلاكك ضمن المستوى المتوسط.</span></div>
+  <div class="review-tip" id="reviewTip">راقب الأجهزة ذات التشغيل الطويل لتقليل الاستهلاك.</div>
+  <small class="review-note">المؤشر إرشادي للمقارنة الشهرية (30 يوماً)، وليس تصنيفاً رسمياً من شركة الكهرباء.</small>
 </div>
 <div class="hint">اكتب الاستهلاك أو حرّك الشريط لمشاهدة الفاتورة تتغير مباشرة.</div></div>
 <div class="field"><label for="sector"><i class="bi bi-building"></i> القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker"><i class="bi bi-toggles"></i> سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
@@ -261,8 +293,25 @@ function calculate(){
 const usageRange=el('usageRange');
 const usageLive=el('usageLive');
 const simulatedBill=el('simulatedBill');
+function updateConsumptionReview(value){
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const monthly=value*30/days;
+ const daily=value/days;
+ let level,cls,message,tip,icon,color;
+ if(monthly<600){level='منخفض';cls='level-low';message='ممتاز! استهلاكك الشهري منخفض.';tip='حافظ على هذا المستوى، وأطفئ الأجهزة والإنارة عند عدم الحاجة.';icon='bi-check-circle-fill';color='#16834a';}
+ else if(monthly<2000){level='متوسط';cls='level-medium';message='استهلاكك متوسط؛ توجد فرصة بسيطة للتوفير.';tip='اضبط المكيف على 24° ونظّف الفلاتر وأطفئ وضع الاستعداد للأجهزة.';icon='bi-info-circle-fill';color='#a66b00';}
+ else if(monthly<6000){level='مرتفع';cls='level-high';message='استهلاكك مرتفع ويستحق المراجعة.';tip='راجع تشغيل المكيفات وسخانات المياه، وابحث عن الأجهزة الأعلى استهلاكاً.';icon='bi-exclamation-circle-fill';color='#c45b16';}
+ else{level='مرتفع جداً';cls='level-very-high';message='استهلاكك مرتفع جداً؛ راجع أسباب الاستهلاك.';tip='افحص العزل والتكييف والأجهزة ذات الأحمال العالية، وقارن قراءة العداد الفعلية.';icon='bi-exclamation-triangle-fill';color='#c62828';}
+ const badge=el('usageLevel');badge.textContent=level;badge.className='level-badge '+cls;
+ el('dailyUsage').textContent=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:1}).format(daily)+' ك.و.س/يوم';
+ el('reviewText').textContent=message;el('reviewTip').textContent=tip;
+ const reviewIcon=el('reviewIcon');reviewIcon.className='bi '+icon;reviewIcon.style.color=color;
+ const position=Math.max(0,Math.min(100,monthly/8000*100));
+ el('usageMarker').style.left=position+'%';
+}
 function syncSimulator(){
  const value=Math.max(0,Number(el('usage').value)||0);
+ updateConsumptionReview(value);
  usageRange.value=String(Math.min(20000,value));
  usageLive.textContent=new Intl.NumberFormat('ar-SA').format(value)+' ك.و.س';
  const sector=tariffs[el('sector').value]||tariffs.residential;
