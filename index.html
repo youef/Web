@@ -150,7 +150,7 @@ footer{padding:18px 12px}
 .usage-chart{margin-top:15px}
 .chart-track{height:12px;border-radius:20px;overflow:visible;display:flex;position:relative;background:#edf1f5}
 .chart-track span{height:100%;display:block}.zone-low{width:7.5%;background:#27ae70;border-radius:20px 0 0 20px}.zone-medium{width:17.5%;background:#f2c14e}.zone-high{width:50%;background:#f28c45}.zone-very-high{width:25%;background:#e05252;border-radius:0 20px 20px 0}
-.chart-marker{position:absolute;top:50%;left:4.25%;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#17263a;box-shadow:0 1px 5px #17263a55;transform:translate(-50%,-50%);transition:left .18s ease}
+.chart-marker{position:absolute;top:50%;right:0;left:auto;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#17263a;box-shadow:0 1px 5px #17263a55;transform:translate(50%,-50%);transition:right .18s ease}
 .chart-labels{display:flex;justify-content:space-between;gap:4px;margin-top:8px;font-size:9px;color:#7b8797}
 .review-message{display:flex;align-items:flex-start;gap:7px;margin-top:14px;font-size:12px;font-weight:600;color:#34465d}
 .review-message i{margin-top:3px;color:#16834a}.review-tip{margin-top:6px;padding:9px 11px;border-radius:9px;background:#f5f8fc;color:#65758a;font-size:11px}
@@ -307,7 +307,7 @@ function updateConsumptionReview(value){
  el('reviewText').textContent=message;el('reviewTip').textContent=tip;
  const reviewIcon=el('reviewIcon');reviewIcon.className='bi '+icon;reviewIcon.style.color=color;
  const position=Math.max(0,Math.min(100,monthly/8000*100));
- el('usageMarker').style.left=position+'%';
+ el('usageMarker').style.right=position+'%';
 }
 function syncSimulator(){
  const value=Math.max(0,Number(el('usage').value)||0);
