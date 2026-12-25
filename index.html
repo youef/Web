@@ -48,19 +48,95 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:22px 15px;font
 @media(max-width:650px){.form-grid,.compare{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:22px 0 65px}.result{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.service-grid{grid-template-columns:1fr}.top .container{font-size:10px}.contact{align-items:flex-start}.contact-actions{width:100%}.contact-actions a{flex:1;text-align:center}}
 @media print{body{background:#fff}.top,.nav,.hero,.services,.contact,footer,.actions{display:none!important}main{margin:0}.panel{box-shadow:none;border:0}.result{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Clean, mobile-first refresh */
+:root{--navy:#10243a;--blue:#2563eb;--teal:#0b987e;--ink:#17263a;--muted:#7a8798;--line:#e8edf3;--bg:#f5f7fa}
+body{background:#f5f7fa;color:var(--ink);line-height:1.45}
+.top,.hero,.section-head p,.field .hint,.notice,.services .center>span,.services .center p,.service p,.contact p{display:none!important}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav{padding:13px 0;min-height:58px}
+.brand{color:#10243a;font-size:19px}
+.brand i{color:#0b987e}
+.nav a{color:#34445a}
+.more-button{background:#f2f5f9;color:#26364b;border:1px solid #e6ebf1;padding:7px 11px}
+.more-menu{left:0;right:auto}
+main{margin-top:16px;padding-bottom:24px}
+.panel{padding:clamp(15px,3.5vw,25px);border-radius:18px;box-shadow:0 8px 28px #17263a0a}
+.section-head{margin-bottom:14px}
+.section-head h2{font-size:18px}
+.form-grid{gap:11px}
+.field label{font-size:12px;margin-bottom:5px}
+.field input,.field select{height:45px;border-radius:10px;background:#fff;font-size:14px;padding:0 10px}
+.compare{gap:10px;margin-top:14px}
+.card{padding:13px;border-radius:13px}
+.card h3{font-size:13px}
+.card small{font-size:10px}
+.amount{font-size:24px;margin:5px 0}
+.rowline{font-size:11px;padding:6px 0}
+.result{margin-top:13px;padding:15px;border-radius:13px}
+.result .amount{font-size:27px}
+.actions{gap:8px;margin-top:13px}
+.btn{padding:10px 13px;font-size:12px}
+.services{padding:28px 0 10px}
+.services .center h2{font-size:17px;margin:0 0 13px}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.service{padding:13px;border-radius:13px}
+.service i{font-size:19px}
+.service h3{font-size:12px;margin:4px 0}
+.service a{font-size:11px}
+.contact{margin-top:14px;padding:15px;border-radius:13px}
+.contact h3{font-size:14px}
+.contact-actions a{font-size:11px;padding:8px 10px}
+footer{padding:18px 12px}
+.footer-stats{margin-bottom:9px;gap:7px}
+.footer-stat{padding:8px 4px;border-radius:10px}
+.footer-stat strong{font-size:18px}
+.footer-stat span{font-size:9px}
+.footer-copy{font-size:10px}
+@media(max-width:600px){
+ .container{width:min(100% - 22px,520px)}
+ .nav{padding:10px 0}
+ .nav-links{display:flex;align-items:center;gap:12px;font-size:12px}
+ .more-wrap{margin-right:0}
+ main{margin-top:11px}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .field:first-child{grid-column:1/-1}
+ .compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{padding:11px 9px;min-width:0}
+ .card .amount{font-size:clamp(18px,5vw,23px)}
+ .rowline{font-size:10px;gap:4px}
+ .rowline b{font-size:10px}
+ .result{flex-direction:row;align-items:center}
+ .result .amount{font-size:22px}
+ .actions{display:grid;grid-template-columns:repeat(3,1fr)}
+ .actions .btn{justify-content:center;padding:10px 5px;font-size:11px}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact{gap:10px}
+ .contact-actions{width:100%;display:flex}
+ .contact-actions a{flex:1;text-align:center}
+}
+@media(max-width:360px){
+ .nav-links{gap:7px;font-size:11px}
+ .brand{font-size:17px}
+ .form-grid{grid-template-columns:1fr}
+ .field:first-child{grid-column:auto}
+ .compare{grid-template-columns:1fr}
+ .result{flex-direction:column;align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
-<div class="top"><div class="container"><span><i class="bi bi-lightning-charge-fill"></i> حاسبة تقديرية لفاتورة الكهرباء</span><span>خدمات إلكترونية وتصميم رقمي</span></div></div>
+
 <header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a><div class="more-wrap">
   <button type="button" class="more-button" id="moreButton" aria-expanded="false"><i class="bi bi-grid"></i> المزيد <i class="bi bi-chevron-down"></i></button>
   <div class="more-menu" id="moreMenu">
     <span class="empty">لا توجد صفحات إضافية حالياً</span>
   </div>
-</div></div></nav><div class="hero"><span class="pill">احسبها بسهولة ووضوح</span><h1>حاسبة فاتورة الكهرباء<br>وخدماتك الرقمية في مكان واحد</h1><p>أدخل استهلاكك وسعة القاطع وعدد أيام الفاتورة لمقارنة التعرفة القديمة والجديدة، مع ضريبة القيمة المضافة.</p></div></div></header>
+</div></div></nav></div></header>
 <main class="container">
 <section class="panel" id="calculator">
-<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> مقارنة الفاتورة القديمة والجديدة</h2><p>تتحدث النتائج مباشرة عند تغيير أي قيمة.</p></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">حسب القطاع المحدد</span></div>
+<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> حاسبة الكهرباء</h2></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">السكني</span></div>
 <div class="form-grid">
 <div class="field"><label for="usage">الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
 <div class="field"><label for="sector">القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker">سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
@@ -75,7 +151,7 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:22px 15px;font
 <div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
 <p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
 </section>
-<section class="services" id="services"><div class="center"><span style="color:#2463eb;font-weight:700;font-size:12px">خدمات إلكترونية عامة</span><h2>ننجز لك خدماتك بكل سهولة</h2><p>خدمات رقمية ومساندة للأفراد، مع اهتمام بالتنسيق وجودة التنفيذ.</p></div>
+<section class="services" id="services"><div class="center"><h2>خدمات إضافية</h2></div>
 <div class="service-grid">
 <article class="service"><i class="bi bi-file-earmark-person"></i><h3>إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
 <article class="service"><i class="bi bi-palette"></i><h3>تصاميم إبداعية</h3><p>إعلانات وبطاقات تعريفية ومحتوى بصري.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20تصميم">اطلب الخدمة ←</a></article>
