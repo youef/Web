@@ -18,6 +18,18 @@ main{margin-top:-38px;position:relative;padding-bottom:45px}.panel{background:#f
 .services{padding:48px 0 15px}.center{text-align:center}.center h2{margin:6px 0}.center p{color:var(--muted);font-size:13px;margin:0 0 22px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.service i{font-size:22px;color:var(--blue)}.service h3{font-size:15px;margin:7px 0 3px}.service p{font-size:12px;color:var(--muted);margin:0 0 10px}.service a{color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
 .contact{margin-top:25px;background:linear-gradient(110deg,#0b987e,#087b80);border-radius:17px;padding:22px;color:#fff}.contact h3{margin:0}.contact p{font-size:12px;color:#d9f5ee;margin:3px 0 0}.contact a{background:#fff;color:#087b70;border-radius:9px;padding:9px 13px;text-decoration:none;font-size:12px;font-weight:700}
 footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size:11px}
+
+/* Visitor analytics */
+.visitor-panel{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #18324e0a}
+.visitor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.visitor-head h2{font-size:16px;margin:0}.visitor-head p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.visitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.visitor-stat{background:#f7f9fc;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center}
+.visitor-stat i{font-size:19px;color:var(--blue)}.visitor-stat strong{display:block;font-size:23px;line-height:1.5;color:var(--navy);font-variant-numeric:tabular-nums}
+.visitor-stat span{font-size:11px;color:var(--muted)}
+.visitor-status{font-size:10px;color:var(--muted);margin-top:10px}
+@media(max-width:430px){.visitor-panel{padding:14px}.visitor-grid{gap:7px}.visitor-stat{padding:10px 5px}.visitor-stat strong{font-size:19px}.visitor-stat span{font-size:10px}}
+
 @media(max-width:650px){.form-grid,.compare{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:22px 0 65px}.result{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.service-grid{grid-template-columns:1fr}.top .container{font-size:10px}.contact{align-items:flex-start}.contact-actions{width:100%}.contact-actions a{flex:1;text-align:center}}
 @media print{body{background:#fff}.top,.nav,.hero,.services,.contact,footer,.actions{display:none!important}main{margin:0}.panel{box-shadow:none;border:0}.result{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -42,6 +54,18 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 <div class="result"><div><small>الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small>التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
 <div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
 <p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
+</section>
+<section class="visitor-panel" aria-label="إحصائيات زوار الموقع">
+  <div class="visitor-head">
+    <div><h2><i class="bi bi-graph-up-arrow" style="color:#2463eb"></i> إحصائيات الموقع</h2><p>تُحدّث تلقائياً أثناء استخدام الصفحة</p></div>
+    <span class="pill" style="background:#eafaf5;color:#087e65;border:0">إحصائيات مباشرة</span>
+  </div>
+  <div class="visitor-grid">
+    <div class="visitor-stat"><i class="bi bi-people"></i><strong id="activeVisitors">—</strong><span>المتواجدون الآن</span></div>
+    <div class="visitor-stat"><i class="bi bi-person-check"></i><strong id="uniqueVisitors">—</strong><span>إجمالي الزوار</span></div>
+    <div class="visitor-stat"><i class="bi bi-eye"></i><strong id="totalVisits">—</strong><span>إجمالي الزيارات</span></div>
+  </div>
+  <div class="visitor-status" id="visitorStatus" role="status">جارٍ الاتصال بخدمة الإحصائيات…</div>
 </section>
 <section class="services" id="services"><div class="center"><span style="color:#2463eb;font-weight:700;font-size:12px">خدمات إلكترونية عامة</span><h2>ننجز لك خدماتك بكل سهولة</h2><p>خدمات رقمية ومساندة للأفراد، مع اهتمام بالتنسيق وجودة التنفيذ.</p></div>
 <div class="service-grid">
@@ -106,6 +130,53 @@ el('reset').addEventListener('click',()=>{el('usage').value=850;el('sector').val
 el('print').addEventListener('click',()=>window.print());
 el('year').textContent=new Date().getFullYear();
 calculate();
-})();</script>
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  const SUPABASE_URL = 'https://qyzmlwtvzzgooccqxglq.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Mcev7qFw9oLWgKO7GBT8Kg_nHvaQ3ES';
+  const statusEl = document.getElementById('visitorStatus');
+  const numberFormat = new Intl.NumberFormat('ar-SA');
+  function makeUUID(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i=0;i<16;i++) bytes[i] = Math.floor(Math.random()*256);
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    const h = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function storedId(storage, key){
+    try { let value = storage.getItem(key); if (!value) { value = makeUUID(); storage.setItem(key,value); } return value; }
+    catch (_) { return makeUUID(); }
+  }
+  const visitorId = storedId(window.localStorage, 'hasibati_visitor_id');
+  const sessionId = storedId(window.sessionStorage, 'hasibati_session_id');
+  async function updateStats(){
+    try {
+      const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/track_web_calculator_visit', {
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_visitor_id:visitorId,p_session_id:sessionId}),
+        cache:'no-store'
+      });
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      const data = await response.json();
+      const stats = Array.isArray(data) ? data[0] : data;
+      if (!stats) throw new Error('Empty stats');
+      document.getElementById('activeVisitors').textContent = numberFormat.format(stats.active_now || 0);
+      document.getElementById('uniqueVisitors').textContent = numberFormat.format(stats.unique_visitors || 0);
+      document.getElementById('totalVisits').textContent = numberFormat.format(stats.total_visits || 0);
+      statusEl.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA');
+    } catch (error) {
+      statusEl.textContent = 'تعذر تحميل الإحصائيات حالياً؛ ستتم إعادة المحاولة تلقائياً.';
+    }
+  }
+  updateStats();
+  window.setInterval(updateStats, 60000);
+})();
+</script>
 </body>
 </html>
