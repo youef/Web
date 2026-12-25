@@ -28,20 +28,20 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 <header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a></div></nav><div class="hero"><span class="pill">احسبها بسهولة ووضوح</span><h1>حاسبة فاتورة الكهرباء<br>وخدماتك الرقمية في مكان واحد</h1><p>أدخل استهلاكك وسعة القاطع وعدد أيام الفاتورة لمقارنة التعرفة القديمة والجديدة، مع ضريبة القيمة المضافة.</p></div></div></header>
 <main class="container">
 <section class="panel" id="calculator">
-<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> مقارنة الفاتورة القديمة والجديدة</h2><p>تتحدث النتائج مباشرة عند تغيير أي قيمة.</p></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0">القطاع السكني</span></div>
+<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> مقارنة الفاتورة القديمة والجديدة</h2><p>تتحدث النتائج مباشرة عند تغيير أي قيمة.</p></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">حسب القطاع المحدد</span></div>
 <div class="form-grid">
 <div class="field"><label for="usage">الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
-<div class="field"><label for="breaker">سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>50 أمبير</option><option value="100">100 أمبير</option><option value="200">200 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
+<div class="field"><label for="sector">القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker">سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
 <div class="field"><label for="days">عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
 <div class="field"><label for="vat">ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
 </div>
 <div class="compare">
-<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span>خدمة العداد</span><b id="oldFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="oldTax">—</b></div></article>
+<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span>خدمة العداد السابقة (تقديرية)</span><b id="oldFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="oldTax">—</b></div></article>
 <article class="card new"><h3><i class="bi bi-lightning-charge-fill"></i> التعرفة الجديدة</h3><small>ابتداءً من 1 يناير 2027</small><div class="amount" id="newTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="newEnergy">—</b></div><div class="rowline"><span>التعرفة الثابتة</span><b id="newFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="newTax">—</b></div></article>
 </div>
 <div class="result"><div><small>الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small>التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
 <div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
-<p class="notice"><i class="bi bi-info-circle"></i> حسبة تقديرية للقطاع السكني. القديمة: 18 هللة لأول 6,000 ك.و.س و30 هللة لما زاد. الجديدة: 21 هللة لأول 6,000 و33 هللة لما زاد. رسوم خدمة العداد القديمة مقدّرة بـ10 ريالات لأقل من 100 أمبير، و15 من 100 إلى أقل من 200، و21 من 200 إلى أقل من 300، و25 لما فوق ذلك. التعرفة الثابتة الجديدة: 70 / 80 / 90 / 100 ريال حسب فئة القاطع. راجع فاتورتك والتعرفة الرسمية للتأكد من الرسوم.</p>
+<p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
 </section>
 <section class="services" id="services"><div class="center"><span style="color:#2463eb;font-weight:700;font-size:12px">خدمات إلكترونية عامة</span><h2>ننجز لك خدماتك بكل سهولة</h2><p>خدمات رقمية ومساندة للأفراد، مع اهتمام بالتنسيق وجودة التنفيذ.</p></div>
 <div class="service-grid">
@@ -60,42 +60,52 @@ footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size
 'use strict';
 const el=id=>document.getElementById(id);
 const money=value=>new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0)+' ر.س';
+const tariffs={
+ residential:{label:'السكني',old:[18,30],now:[21,33],oldMeter:[10,15,21,25],fixed:[70,80,90,100]},
+ commercial:{label:'التجاري',old:[22,32],now:[25,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ agricultural:{label:'الزراعي',old:[18,22],now:[19,23],oldMeter:[10,15,21,25],fixed:[140,160,180,200]},
+ charity:{label:'الجمعيات الخيرية',old:[16,20],now:[17,21],oldMeter:[10,15,21,25],fixed:[140,160,180,200]},
+ industrial:{label:'الصناعي',old:[20,20],now:[23,23],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ government:{label:'الحكومي',old:[32,32],now:[35,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ private:{label:'المنشآت الصحية والتعليمية الأهلية',old:[18,18],now:[25,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]}
+};
+function tierIndex(breaker){return breaker<100?0:breaker<200?1:breaker<300?2:3;}
+function energy(usage,rates){return (Math.min(usage,6000)*rates[0]+Math.max(0,usage-6000)*rates[1])/100;}
 function calculate(){
-const usage=Math.max(0,Number(el('usage').value)||0);
-const breaker=Number(el('breaker').value)||50;
-const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
-const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
-const oldEnergy=Math.min(usage,6000)*0.18+Math.max(0,usage-6000)*0.30;
-const oldFee=breaker<100?10:breaker<200?15:breaker<300?21:25;
-const newEnergy=Math.min(usage,6000)*0.21+Math.max(0,usage-6000)*0.33;
-const newFee=(breaker<100?70:breaker<200?80:breaker<300?90:100)*(days/30);
-const oldFixed=oldFee*(days/30);
-const oldSubtotal=oldEnergy+oldFixed;
-const newSubtotal=newEnergy+newFee;
-const oldTax=oldSubtotal*vat/100;
-const newTax=newSubtotal*vat/100;
-const oldTotal=oldSubtotal+oldTax;
-const newTotal=newSubtotal+newTax;
-el('oldEnergy').textContent=money(oldEnergy);
-el('oldFixed').textContent=money(oldFixed);
-el('oldTax').textContent=money(oldTax);
-el('oldTotal').textContent=money(oldTotal);
-el('newEnergy').textContent=money(newEnergy);
-el('newFixed').textContent=money(newFee);
-el('newTax').textContent=money(newTax);
-el('newTotal').textContent=money(newTotal);
-const diff=newTotal-oldTotal;
-el('difference').textContent=(diff>0?'+':diff<0?'−':'')+money(Math.abs(diff));
-el('differenceNote').textContent=diff>0?'الزيادة المتوقعة في التعرفة الجديدة.':diff<0?'التعرفة الجديدة أقل في هذا السيناريو.':'لا يوجد فرق بين الفاتورتين.';
-el('fixedTier').textContent=money(newFee);
+ const usage=Math.max(0,Number(el('usage').value)||0);
+ const breaker=Number(el('breaker').value)||50;
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
+ const key=el('sector').value;
+ const t=tariffs[key]||tariffs.residential;
+ const i=tierIndex(breaker);
+ const oldEnergy=energy(usage,t.old);
+ const newEnergy=energy(usage,t.now);
+ const oldFixed=t.oldMeter[i]*(days/30);
+ const newFixed=t.fixed[i]*(days/30);
+ const oldSubtotal=oldEnergy+oldFixed, newSubtotal=newEnergy+newFixed;
+ const oldTax=oldSubtotal*vat/100, newTax=newSubtotal*vat/100;
+ const oldTotal=oldSubtotal+oldTax, newTotal=newSubtotal+newTax;
+ el('oldEnergy').textContent=money(oldEnergy);
+ el('oldFixed').textContent=money(oldFixed);
+ el('oldTax').textContent=money(oldTax);
+ el('oldTotal').textContent=money(oldTotal);
+ el('newEnergy').textContent=money(newEnergy);
+ el('newFixed').textContent=money(newFixed);
+ el('newTax').textContent=money(newTax);
+ el('newTotal').textContent=money(newTotal);
+ const diff=newTotal-oldTotal;
+ el('difference').textContent=(diff>0?'+':diff<0?'−':'')+money(Math.abs(diff));
+ el('differenceNote').textContent=diff>0?'الزيادة المتوقعة وفق التعرفة الجديدة.':diff<0?'التعرفة الجديدة أقل في هذا السيناريو.':'لا يوجد فرق بين الفاتورتين.';
+ el('fixedTier').textContent=money(newFixed);
+ el('sectorBadge').textContent=t.label;
 }
-['usage','breaker','days','vat'].forEach(id=>el(id).addEventListener('input',calculate));
+['usage','sector','breaker','days','vat'].forEach(id=>el(id).addEventListener('input',calculate));
 el('calculate').addEventListener('click',calculate);
-el('reset').addEventListener('click',()=>{el('usage').value=850;el('breaker').value='50';el('days').value=30;el('vat').value=15;calculate();});
+el('reset').addEventListener('click',()=>{el('usage').value=850;el('sector').value='residential';el('breaker').value='50';el('days').value=30;el('vat').value=15;calculate();});
 el('print').addEventListener('click',()=>window.print());
 el('year').textContent=new Date().getFullYear();
 calculate();
-})();
-</script>
+})();</script>
 </body>
 </html>
