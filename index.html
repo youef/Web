@@ -125,6 +125,18 @@ footer{padding:18px 12px}
 }
 
 
+/* Live consumption simulator */
+.usage-simulator{margin-top:12px;padding:13px 14px;background:#f4f8ff;border:1px solid #e0eafa;border-radius:13px}
+.simulator-heading,.simulator-result{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.simulator-heading{font-size:12px;color:#40536b}
+.simulator-heading span{display:flex;align-items:center;gap:6px}
+.simulator-heading i{color:#2563eb;font-size:15px}
+.simulator-heading strong{color:#1d4ed8;font-size:14px;font-variant-numeric:tabular-nums}
+.usage-range{display:block;width:100%;height:24px;margin:10px 0 2px;accent-color:#2563eb;cursor:pointer;direction:ltr}
+.range-labels{display:flex;justify-content:space-between;color:#8290a2;font-size:10px;direction:ltr}
+.simulator-result{margin-top:10px;padding-top:9px;border-top:1px solid #dce7f5;font-size:11px;color:#687b90}
+.simulator-result strong{font-size:17px;color:#087e65;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.usage-simulator{padding:11px}.simulator-result strong{font-size:15px}}
 /* Consistent icon system */
 .bi{display:inline-block;vertical-align:-.12em;line-height:1}
 .nav-links>a{display:inline-flex;align-items:center;gap:5px}
@@ -160,7 +172,14 @@ footer{padding:18px 12px}
 <section class="panel" id="calculator">
 <div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> حاسبة الكهرباء</h2></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">السكني</span></div>
 <div class="form-grid">
-<div class="field"><label for="usage"><i class="bi bi-lightning-charge"></i> الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
+<div class="field"><label for="usage"><i class="bi bi-lightning-charge"></i> الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal">
+<div class="usage-simulator">
+  <div class="simulator-heading"><span><i class="bi bi-sliders"></i> محاكي الاستهلاك</span><strong id="usageLive">850 ك.و.س</strong></div>
+  <input id="usageRange" class="usage-range" type="range" min="0" max="20000" step="50" value="850" aria-label="حرّك شريط الاستهلاك">
+  <div class="range-labels"><span>0</span><span>20,000 ك.و.س</span></div>
+  <div class="simulator-result"><span>فاتورتك الجديدة المتوقعة</span><strong id="simulatedBill">—</strong></div>
+</div>
+<div class="hint">اكتب الاستهلاك أو حرّك الشريط لمشاهدة الفاتورة تتغير مباشرة.</div></div>
 <div class="field"><label for="sector"><i class="bi bi-building"></i> القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker"><i class="bi bi-toggles"></i> سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
 <div class="field"><label for="days"><i class="bi bi-calendar3"></i> عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
 <div class="field"><label for="vat"><i class="bi bi-percent"></i> ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
@@ -237,8 +256,25 @@ function calculate(){
  el('differenceNote').textContent=diff>0?'الزيادة المتوقعة وفق التعرفة الجديدة.':diff<0?'التعرفة الجديدة أقل في هذا السيناريو.':'لا يوجد فرق بين الفاتورتين.';
  el('fixedTier').textContent=money(newFixed);
  el('sectorBadge').textContent=t.label;
+ syncSimulator();
 }
-['usage','sector','breaker','days','vat'].forEach(id=>el(id).addEventListener('input',calculate));
+const usageRange=el('usageRange');
+const usageLive=el('usageLive');
+const simulatedBill=el('simulatedBill');
+function syncSimulator(){
+ const value=Math.max(0,Number(el('usage').value)||0);
+ usageRange.value=String(Math.min(20000,value));
+ usageLive.textContent=new Intl.NumberFormat('ar-SA').format(value)+' ك.و.س';
+ const sector=tariffs[el('sector').value]||tariffs.residential;
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
+ const idx=tierIndex(Number(el('breaker').value)||50);
+ const subtotal=energy(value,sector.now)+sector.fixed[idx]*(days/30);
+ simulatedBill.textContent=money(subtotal*(1+vat/100));
+}
+usageRange.addEventListener('input',()=>{el('usage').value=usageRange.value;calculate();});
+el('usage').addEventListener('input',()=>{calculate();});
+['usage','sector','breaker','days','vat'].filter(id=>id!=='usage').forEach(id=>el(id).addEventListener('input',calculate));
 el('calculate').addEventListener('click',calculate);
 el('reset').addEventListener('click',()=>{el('usage').value=850;el('sector').value='residential';el('breaker').value='50';el('days').value=30;el('vat').value=15;calculate();});
 el('print').addEventListener('click',()=>window.print());
