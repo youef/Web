@@ -197,28 +197,63 @@ footer{padding:18px 12px}
 .subscribe-foot{font-size:10px!important;margin:12px 0 0!important}
 @media(max-width:420px){.subscribe-dialog{padding:21px 17px;border-radius:18px}.subscribe-dialog h2{font-size:19px}}
 
+
+/* Refined subscription experience */
+.subscribe-overlay{padding:16px;background:rgba(7,19,34,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.subscribe-dialog{width:min(440px,100%);padding:22px 22px 18px;border:1px solid #e8eef5;border-radius:24px;text-align:right;box-shadow:0 28px 90px #06172b66;overflow:hidden}
+.subscribe-dialog:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0b987e,#2563eb)}
+.subscribe-topline{display:flex;justify-content:space-between;align-items:center;color:#607187;font-size:11px;font-weight:700;margin-bottom:16px}
+.subscribe-topline span{display:flex;align-items:center;gap:6px}.subscribe-topline .bi-stars{color:#0b987e;font-size:14px}
+.subscribe-live{color:#0b987e;background:#eaf8f2;border-radius:20px;padding:5px 9px}.subscribe-live .bi{font-size:7px}
+.subscribe-icon{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(145deg,#e6f8f1,#eaf1ff);color:#0b987e;display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px #d9eee6}
+.subscribe-dialog h2{text-align:center;font-size:23px;letter-spacing:-.4px;margin:0 0 7px;color:#10243a}
+.subscribe-description{text-align:center;font-size:13px;line-height:1.9;color:#718096;margin:0 auto 15px;max-width:340px}
+.subscribe-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 17px}
+.subscribe-benefits div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;background:#f6f9fc;border:1px solid #edf1f6;border-radius:12px;color:#42546b;font-size:10px;font-weight:700;text-align:center}
+.subscribe-benefits i{font-size:17px;color:#2563eb}
+.subscribe-field{margin:11px 0}
+.subscribe-field label{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:6px;color:#34465d}
+.subscribe-field label i{color:#0b987e;font-size:14px}.subscribe-field label span{font-size:10px;color:#96a1af;font-weight:400}
+.subscribe-field input{height:47px;border-radius:12px;background:#fbfcfe;border-color:#e0e7ef;padding:0 13px;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.subscribe-field input:focus{border-color:#0b987e;box-shadow:0 0 0 3px #0b987e17;background:#fff}
+.subscribe-actions{gap:8px;margin-top:16px}
+.subscribe-join,.subscribe-close{min-height:47px;border-radius:12px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,filter .15s}
+.subscribe-join{background:linear-gradient(110deg,#0b987e,#087b70);box-shadow:0 7px 16px #0b987e2b}
+.subscribe-join:active,.subscribe-close:active{transform:scale(.985)}
+.subscribe-join .bi-whatsapp{font-size:17px}.subscribe-join .bi-arrow-left{font-size:13px;margin-right:auto}
+.subscribe-close{min-height:39px;background:transparent;color:#8491a1;font-size:11px}
+.subscribe-foot{text-align:center;font-size:10px!important;line-height:1.7;color:#8b98a8!important;margin:5px 0 0!important}
+.subscribe-foot i{color:#0b987e;margin-left:4px}
+@media(max-width:420px){.subscribe-dialog{padding:20px 16px 14px;border-radius:20px}.subscribe-dialog h2{font-size:21px}.subscribe-benefits div{font-size:9px;padding:9px 2px}}
+
 </style>
 </head>
 <body>
 
 <div class="subscribe-overlay" id="subscribeOverlay" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle" hidden>
   <div class="subscribe-dialog">
+    <div class="subscribe-topline"><span><i class="bi bi-stars"></i> مجتمع حاسبتي</span><span class="subscribe-live"><i class="bi bi-circle-fill"></i> انضم إلينا</span></div>
     <div class="subscribe-icon"><i class="bi bi-bell-fill"></i></div>
-    <h2 id="subscribeTitle">اشترك معنا وكن أول من يعرف</h2>
-    <p>فرص وظيفية، خدمات إلكترونية، وتصاميم وخدمات جديدة تصلك عبر واتساب.</p>
-    <div class="subscribe-field">
-      <label for="subscriberName">اسمك</label>
-      <input id="subscriberName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك">
+    <h2 id="subscribeTitle">خلّك قريب من كل جديد</h2>
+    <p class="subscribe-description">اشترك لتصلك أبرز الفرص والخدمات والتحديثات مباشرة عبر واتساب، بدون ما يفوتك جديد.</p>
+    <div class="subscribe-benefits">
+      <div><i class="bi bi-briefcase-fill"></i><span>فرص وظيفية</span></div>
+      <div><i class="bi bi-stars"></i><span>خدمات وتصاميم</span></div>
+      <div><i class="bi bi-megaphone-fill"></i><span>تنبيهات الجديد</span></div>
     </div>
     <div class="subscribe-field">
-      <label for="subscriberInterest">مجال اهتمامك (اختياري)</label>
-      <input id="subscriberInterest" type="text" maxlength="100" placeholder="مثال: الوظائف، الخدمات، التقنية">
+      <label for="subscriberName"><i class="bi bi-person"></i> الاسم</label>
+      <input id="subscriberName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك هنا">
+    </div>
+    <div class="subscribe-field">
+      <label for="subscriberInterest"><i class="bi bi-bookmark-star"></i> وش يهمك؟ <span>(اختياري)</span></label>
+      <input id="subscriberInterest" type="text" maxlength="100" placeholder="مثال: الوظائف، التقنية، التصاميم">
     </div>
     <div class="subscribe-actions">
-      <button class="subscribe-join" type="button" id="subscribeJoin"><i class="bi bi-whatsapp"></i> اشترك عبر واتساب</button>
-      <button class="subscribe-close" type="button" id="subscribeClose">إغلاق</button>
+      <button class="subscribe-join" type="button" id="subscribeJoin"><i class="bi bi-whatsapp"></i> انضم للقائمة عبر واتساب <i class="bi bi-arrow-left"></i></button>
+      <button class="subscribe-close" type="button" id="subscribeClose"><i class="bi bi-x-lg"></i> ليس الآن</button>
     </div>
-    <p class="subscribe-foot">سيتم فتح واتساب برسالة جاهزة إلى 0538243481.</p>
+    <p class="subscribe-foot"><i class="bi bi-shield-check"></i> لن تُرسل رسائل إلا عن الجديد، ويمكنك إيقاف المتابعة متى رغبت.</p>
   </div>
 </div>
 
@@ -474,10 +509,15 @@ calculate();
     if(!name){nameInput.focus();nameInput.setCustomValidity('اكتب اسمك لإكمال الاشتراك');nameInput.reportValidity();return;}
     nameInput.setCustomValidity('');
     const message=[
-      'السلام عليكم، أرغب بالاشتراك معكم ومتابعة الوظائف والخدمات والإعلانات الجديدة.',
-      'الاسم: '+name,
-      'مجال الاهتمام: '+(interest||'الوظائف والخدمات العامة'),
-      'أرجو إضافتي لقائمة المشتركين وإبلاغي بالجديد. شكراً لكم.'
+      'السلام عليكم ورحمة الله وبركاته',
+      '',
+      'أرغب بالانضمام إلى قائمة مجتمع حاسبتي ليصلني كل جديد من الفرص والخدمات.',
+      '',
+      '👤 الاسم: '+name,
+      '🎯 مجال الاهتمام: '+(interest||'الوظائف والخدمات العامة'),
+      '',
+      '📩 أرجو إضافتي للقائمة وإشعاري بالتحديثات والفرص الجديدة.',
+      'شكراً لكم 🌟'
     ].join('\n');
     const url='https://wa.me/966538243481?text='+encodeURIComponent(message);
     window.open(url,'_blank','noopener');
