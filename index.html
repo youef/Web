@@ -177,9 +177,51 @@ footer{padding:18px 12px}
 .footer-copy .bi{color:#68dfd0}
 .more-button .bi{margin-inline:2px}
 
+
+/* Welcome subscription dialog */
+.subscribe-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,22,38,.62);backdrop-filter:blur(5px)}
+.subscribe-overlay[hidden]{display:none}
+.subscribe-dialog{width:min(420px,100%);background:#fff;border:1px solid #e6edf4;border-radius:22px;padding:24px;box-shadow:0 24px 80px #07182b55;position:relative;text-align:center}
+.subscribe-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:#e9f8f1;color:#0b987e;display:grid;place-items:center;font-size:27px}
+.subscribe-dialog h2{font-size:21px;margin:0 0 6px;color:#10243a}
+.subscribe-dialog p{font-size:13px;color:#718096;margin:0 0 16px}
+.subscribe-field{text-align:right;margin:12px 0}
+.subscribe-field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#34465d}
+.subscribe-field input{width:100%;height:46px;border:1px solid #dce5ef;border-radius:11px;padding:0 12px;font:inherit;font-size:14px;outline:none}
+.subscribe-field input:focus{border-color:#0b987e;box-shadow:0 0 0 3px #0b987e18}
+.subscribe-actions{display:grid;gap:9px;margin-top:15px}
+.subscribe-join,.subscribe-close{width:100%;min-height:46px;border:0;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.subscribe-join{background:#0b987e;color:#fff}
+.subscribe-join i{margin-left:6px}
+.subscribe-close{background:#f1f4f8;color:#526276}
+.subscribe-foot{font-size:10px!important;margin:12px 0 0!important}
+@media(max-width:420px){.subscribe-dialog{padding:21px 17px;border-radius:18px}.subscribe-dialog h2{font-size:19px}}
+
 </style>
 </head>
 <body>
+
+<div class="subscribe-overlay" id="subscribeOverlay" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle" hidden>
+  <div class="subscribe-dialog">
+    <div class="subscribe-icon"><i class="bi bi-bell-fill"></i></div>
+    <h2 id="subscribeTitle">اشترك معنا وكن أول من يعرف</h2>
+    <p>فرص وظيفية، خدمات إلكترونية، وتصاميم وخدمات جديدة تصلك عبر واتساب.</p>
+    <div class="subscribe-field">
+      <label for="subscriberName">اسمك</label>
+      <input id="subscriberName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك">
+    </div>
+    <div class="subscribe-field">
+      <label for="subscriberInterest">مجال اهتمامك (اختياري)</label>
+      <input id="subscriberInterest" type="text" maxlength="100" placeholder="مثال: الوظائف، الخدمات، التقنية">
+    </div>
+    <div class="subscribe-actions">
+      <button class="subscribe-join" type="button" id="subscribeJoin"><i class="bi bi-whatsapp"></i> اشترك عبر واتساب</button>
+      <button class="subscribe-close" type="button" id="subscribeClose">إغلاق</button>
+    </div>
+    <p class="subscribe-foot">سيتم فتح واتساب برسالة جاهزة إلى 0538243481.</p>
+  </div>
+</div>
+
 
 <header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="#calculator"><i class="bi bi-calculator"></i> الحاسبة</a>　<a href="#services"><i class="bi bi-grid"></i> الخدمات</a><div class="more-wrap">
   <button type="button" class="more-button" id="moreButton" aria-expanded="false"><i class="bi bi-grid"></i> المزيد <i class="bi bi-chevron-down"></i></button>
@@ -405,6 +447,46 @@ calculate();
       button.setAttribute('aria-expanded','false');
     }
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  const overlay=document.getElementById('subscribeOverlay');
+  const nameInput=document.getElementById('subscriberName');
+  const interestInput=document.getElementById('subscriberInterest');
+  const closeButton=document.getElementById('subscribeClose');
+  const joinButton=document.getElementById('subscribeJoin');
+  if(!overlay||!nameInput||!closeButton||!joinButton)return;
+  const storageKey='hasibati_subscription_prompt_closed';
+  function closeDialog(){
+    overlay.hidden=true;
+    try{sessionStorage.setItem(storageKey,'1');}catch(_){}
+  }
+  closeButton.addEventListener('click',closeDialog);
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeDialog();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!overlay.hidden)closeDialog();});
+  joinButton.addEventListener('click',function(){
+    const name=nameInput.value.trim();
+    const interest=interestInput.value.trim();
+    if(!name){nameInput.focus();nameInput.setCustomValidity('اكتب اسمك لإكمال الاشتراك');nameInput.reportValidity();return;}
+    nameInput.setCustomValidity('');
+    const message=[
+      'السلام عليكم، أرغب بالاشتراك معكم ومتابعة الوظائف والخدمات والإعلانات الجديدة.',
+      'الاسم: '+name,
+      'مجال الاهتمام: '+(interest||'الوظائف والخدمات العامة'),
+      'أرجو إضافتي لقائمة المشتركين وإبلاغي بالجديد. شكراً لكم.'
+    ].join('\n');
+    const url='https://wa.me/966538243481?text='+encodeURIComponent(message);
+    window.open(url,'_blank','noopener');
+  });
+  try{
+    if(!sessionStorage.getItem(storageKey)){
+      window.setTimeout(function(){overlay.hidden=false;nameInput.focus({preventScroll:true});},450);
+    }
+  }catch(_){window.setTimeout(function(){overlay.hidden=false;},450);}
 })();
 </script>
 
