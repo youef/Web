@@ -519,8 +519,10 @@ calculate();
       '📩 أرجو إضافتي للقائمة وإشعاري بالتحديثات والفرص الجديدة.',
       'شكراً لكم 🌟'
     ].join('\n');
-    const url='https://wa.me/966538243481?text='+encodeURIComponent(message);
-    window.open(url,'_blank','noopener');
+    const url='https://api.whatsapp.com/send?phone=966538243481&text='+encodeURIComponent(message);
+    // الانتقال في نفس الصفحة أكثر موثوقية على Safari وداخل متصفح تطبيق ChatGPT؛
+    // واتساب يعرض الرسالة جاهزة، ويضغط المستخدم إرسال بنفسه.
+    window.location.href=url;
   });
   try{
     if(!sessionStorage.getItem(storageKey)){
