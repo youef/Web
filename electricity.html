@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>حاسبة الكهرباء | مَعين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--navy:#10243a;--blue:#2463eb;--teal:#0b987e;--ink:#1c2d42;--muted:#718096;--line:#e7edf4;--bg:#f4f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}.container{width:min(1080px,calc(100% - 30px));margin:auto}
+.top{background:#0b1c2d;color:#dce8f8;padding:8px 0;font-size:12px}.top .container,.nav,.section-head,.contact,.contact-actions,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(125deg,#10243a,#17476b);color:#fff}.nav{padding:20px 0}.brand{font-size:20px;font-weight:700}.brand i{color:#68dfd0;margin-left:8px}.nav a{color:#dce8f8;text-decoration:none}.hero{padding:28px 0 72px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.35;margin:10px 0}.hero p{color:#c8d7e8;margin:0;max-width:680px}.pill{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:5px 12px;color:#9aeee4;font-size:12px}
+main{margin-top:-38px;position:relative;padding-bottom:45px}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,30px);box-shadow:0 15px 45px #18324e12}.section-head{margin-bottom:20px}.section-head h2{font-size:21px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.form-grid,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.field input,.field select{width:100%;height:49px;border:1px solid #dce5ef;border-radius:11px;background:#fbfcfe;padding:0 13px;font:inherit;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb16}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.compare{margin-top:20px}.card{border:1px solid var(--line);background:#fbfcfe;border-radius:16px;padding:18px}.card.new{background:#effaf6;border-color:#cceee2}.card h3{font-size:15px;margin:0 0 3px}.card small{color:var(--muted)}.amount{font-size:30px;font-weight:700;margin:7px 0;color:#30445c}.new .amount{color:#087e65}.rowline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e6edf3;padding:7px 0;font-size:12px}.rowline span{color:#687b90}.result{margin-top:18px;background:linear-gradient(120deg,#10243a,#17476b);color:white;border-radius:16px;padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.result .amount{color:#fff;font-size:34px}.result small{color:#c6d8e9}.actions{justify-content:flex-start;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 17px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f7;color:#34475e}.notice{font-size:11px;color:#718096;margin-top:14px}
+.services{padding:48px 0 15px}.center{text-align:center}.center h2{margin:6px 0}.center p{color:var(--muted);font-size:13px;margin:0 0 22px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.service i{font-size:22px;color:var(--blue)}.service h3{font-size:15px;margin:7px 0 3px}.service p{font-size:12px;color:var(--muted);margin:0 0 10px}.service a{color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
+.contact{margin-top:25px;background:linear-gradient(110deg,#0b987e,#087b80);border-radius:17px;padding:22px;color:#fff}.contact h3{margin:0}.contact p{font-size:12px;color:#d9f5ee;margin:3px 0 0}.contact a{background:#fff;color:#087b70;border-radius:9px;padding:9px 13px;text-decoration:none;font-size:12px;font-weight:700}
+footer{background:#10243a;color:#c4d2e0;text-align:center;padding:22px 15px;font-size:11px}
+.site-footer{margin-top:0}
+.footer-stats{width:min(620px,100%);margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.footer-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff09}
+.footer-stat i{font-size:17px;color:#68dfd0}
+.footer-stat strong{font-size:20px;color:#fff;line-height:1.5;font-variant-numeric:tabular-nums}
+.footer-stat span{font-size:10px;color:#c4d2e0}
+.footer-status{font-size:9px;color:#93a8bc;margin-bottom:12px}
+.footer-copy{border-top:1px solid #ffffff18;padding-top:12px}
+.more-wrap{position:relative;display:inline-block;margin-right:12px}
+.more-button{border:1px solid #ffffff45;background:#ffffff12;color:#fff;border-radius:10px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.more-menu{display:none;position:absolute;top:calc(100% + 9px);left:0;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:0 12px 30px #06182c30;z-index:20}
+.more-menu.open{display:block}
+.more-menu a,.more-menu .empty{display:block;padding:9px 11px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:12px;white-space:nowrap}
+.more-menu a:hover{background:#f1f5fa}
+.more-menu .empty{color:var(--muted)}
+
+/* Visitor analytics */
+.visitor-panel{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #18324e0a}
+.visitor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.visitor-head h2{font-size:16px;margin:0}.visitor-head p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.visitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.visitor-stat{background:#f7f9fc;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center}
+.visitor-stat i{font-size:19px;color:var(--blue)}.visitor-stat strong{display:block;font-size:23px;line-height:1.5;color:var(--navy);font-variant-numeric:tabular-nums}
+.visitor-stat span{font-size:11px;color:var(--muted)}
+.visitor-status{font-size:10px;color:var(--muted);margin-top:10px}
+@media(max-width:430px){.visitor-panel{padding:14px}.visitor-grid{gap:7px}.visitor-stat{padding:10px 5px}.visitor-stat strong{font-size:19px}.visitor-stat span{font-size:10px}}
+
+@media(max-width:650px){.form-grid,.compare{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:22px 0 65px}.result{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.service-grid{grid-template-columns:1fr}.top .container{font-size:10px}.contact{align-items:flex-start}.contact-actions{width:100%}.contact-actions a{flex:1;text-align:center}}
+@media print{body{background:#fff}.top,.nav,.hero,.services,.contact,footer,.actions{display:none!important}main{margin:0}.panel{box-shadow:none;border:0}.result{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Clean, mobile-first refresh */
+:root{--navy:#10243a;--blue:#2563eb;--teal:#0b987e;--ink:#17263a;--muted:#7a8798;--line:#e8edf3;--bg:#f5f7fa}
+body{background:#f5f7fa;color:var(--ink);line-height:1.45}
+.top,.hero,.section-head p,.field .hint,.notice,.services .center>span,.services .center p,.service p,.contact p{display:none!important}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav{padding:13px 0;min-height:58px}
+.brand{color:#10243a;font-size:19px}
+.brand i{color:#0b987e}
+.nav a{color:#34445a}
+.more-button{background:#f2f5f9;color:#26364b;border:1px solid #e6ebf1;padding:7px 11px}
+.more-menu{left:0;right:auto}
+main{margin-top:16px;padding-bottom:24px}
+.panel{padding:clamp(15px,3.5vw,25px);border-radius:18px;box-shadow:0 8px 28px #17263a0a}
+.section-head{margin-bottom:14px}
+.section-head h2{font-size:18px}
+.form-grid{gap:11px}
+.field label{font-size:12px;margin-bottom:5px}
+.field input,.field select{height:45px;border-radius:10px;background:#fff;font-size:14px;padding:0 10px}
+.compare{gap:10px;margin-top:14px}
+.card{padding:13px;border-radius:13px}
+.card h3{font-size:13px}
+.card small{font-size:10px}
+.amount{font-size:24px;margin:5px 0}
+.rowline{font-size:11px;padding:6px 0}
+.result{margin-top:13px;padding:15px;border-radius:13px}
+.result .amount{font-size:27px}
+.actions{gap:8px;margin-top:13px}
+.btn{padding:10px 13px;font-size:12px}
+.services{padding:28px 0 10px}
+.services .center h2{font-size:17px;margin:0 0 13px}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.service{padding:13px;border-radius:13px}
+.service i{font-size:19px}
+.service h3{font-size:12px;margin:4px 0}
+.service a{font-size:11px}
+.contact{margin-top:14px;padding:15px;border-radius:13px}
+.contact h3{font-size:14px}
+.contact-actions a{font-size:11px;padding:8px 10px}
+footer{padding:18px 12px}
+.footer-stats{margin-bottom:9px;gap:7px}
+.footer-stat{padding:8px 4px;border-radius:10px}
+.footer-stat strong{font-size:18px}
+.footer-stat span{font-size:9px}
+.footer-copy{font-size:10px}
+@media(max-width:600px){
+ .container{width:min(100% - 22px,520px)}
+ .nav{padding:10px 0}
+ .nav-links{display:flex;align-items:center;gap:12px;font-size:12px}
+ .more-wrap{margin-right:0}
+ main{margin-top:11px}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .field:first-child{grid-column:1/-1}
+ .compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{padding:11px 9px;min-width:0}
+ .card .amount{font-size:clamp(18px,5vw,23px)}
+ .rowline{font-size:10px;gap:4px}
+ .rowline b{font-size:10px}
+ .result{flex-direction:row;align-items:center}
+ .result .amount{font-size:22px}
+ .actions{display:grid;grid-template-columns:repeat(3,1fr)}
+ .actions .btn{justify-content:center;padding:10px 5px;font-size:11px}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact{gap:10px}
+ .contact-actions{width:100%;display:flex}
+ .contact-actions a{flex:1;text-align:center}
+}
+@media(max-width:360px){
+ .nav-links{gap:7px;font-size:11px}
+ .brand{font-size:17px}
+ .form-grid{grid-template-columns:1fr}
+ .field:first-child{grid-column:auto}
+ .compare{grid-template-columns:1fr}
+ .result{flex-direction:column;align-items:flex-start}
+}
+
+
+/* Live consumption simulator */
+.usage-simulator{margin-top:12px;padding:13px 14px;background:#f4f8ff;border:1px solid #e0eafa;border-radius:13px}
+.simulator-heading,.simulator-result{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.simulator-heading{font-size:12px;color:#40536b}
+.simulator-heading span{display:flex;align-items:center;gap:6px}
+.simulator-heading i{color:#2563eb;font-size:15px}
+.simulator-heading strong{color:#1d4ed8;font-size:14px;font-variant-numeric:tabular-nums}
+.usage-range{display:block;width:100%;height:24px;margin:10px 0 2px;accent-color:#2563eb;cursor:pointer;direction:ltr}
+.range-labels{display:flex;justify-content:space-between;color:#8290a2;font-size:10px;direction:ltr}
+.simulator-result{margin-top:10px;padding-top:9px;border-top:1px solid #dce7f5;font-size:11px;color:#687b90}
+.simulator-result strong{font-size:17px;color:#087e65;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.usage-simulator{padding:11px}.simulator-result strong{font-size:15px}}
+/* Consumption review and color-coded chart */
+.consumption-review{margin-top:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:13px}
+.review-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.review-top>div:first-child{display:flex;align-items:center;gap:9px}
+.review-kicker{font-size:12px;font-weight:700;color:#40536b;display:flex;align-items:center;gap:6px}
+.review-kicker i{font-size:15px;color:#2563eb}
+.level-badge{font-size:11px;font-weight:700;border-radius:20px;padding:4px 10px}
+.level-low{background:#e8f8ef;color:#16834a}.level-medium{background:#fff6df;color:#a66b00}.level-high{background:#fff0e5;color:#c45b16}.level-very-high{background:#ffebee;color:#c62828}
+.daily-average{text-align:left;display:flex;flex-direction:column;line-height:1.5}
+.daily-average small{font-size:10px;color:#8290a2}.daily-average strong{font-size:14px;color:#24364d;font-variant-numeric:tabular-nums}
+.usage-chart{margin-top:15px}
+.chart-track{height:12px;border-radius:20px;overflow:visible;display:flex;position:relative;background:#edf1f5}
+.chart-track span{height:100%;display:block}.zone-low{width:7.5%;background:#27ae70;border-radius:20px 0 0 20px}.zone-medium{width:17.5%;background:#f2c14e}.zone-high{width:50%;background:#f28c45}.zone-very-high{width:25%;background:#e05252;border-radius:0 20px 20px 0}
+.chart-marker{position:absolute;top:50%;right:0;left:auto;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#17263a;box-shadow:0 1px 5px #17263a55;transform:translate(50%,-50%);transition:right .18s ease}
+.chart-labels{display:flex;justify-content:space-between;gap:4px;margin-top:8px;font-size:9px;color:#7b8797}
+.review-message{display:flex;align-items:flex-start;gap:7px;margin-top:14px;font-size:12px;font-weight:600;color:#34465d}
+.review-message i{margin-top:3px;color:#16834a}.review-tip{margin-top:6px;padding:9px 11px;border-radius:9px;background:#f5f8fc;color:#65758a;font-size:11px}
+.review-note{display:block;margin-top:8px;font-size:9px;color:#98a2af}
+@media(max-width:600px){.consumption-review{padding:12px}.chart-labels{font-size:8px}.review-top{align-items:flex-start}}
+/* Consistent icon system */
+.bi{display:inline-block;vertical-align:-.12em;line-height:1}
+.nav-links>a{display:inline-flex;align-items:center;gap:5px}
+.nav-links>a .bi{font-size:14px;color:#0b987e}
+.field label{display:flex;align-items:center;gap:7px}
+.field label .bi{font-size:15px;color:#2563eb;width:17px;text-align:center}
+.rowline span{display:inline-flex;align-items:center;gap:6px}
+.rowline span .bi{color:#7890aa;font-size:13px}
+.card h3 .bi{margin-left:4px;color:#2563eb}
+.card.new h3 .bi{color:#0b987e}
+.result small .bi{margin-left:4px;color:#8ce5d4}
+.service h3{display:flex;align-items:center;gap:6px}
+.service h3 .bi{font-size:14px;color:#2563eb}
+.service>a{display:inline-flex;align-items:center;gap:5px}
+.service>a:after{content:"";display:inline-block;width:5px;height:5px;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(-45deg)}
+.contact h3{display:flex;align-items:center;gap:7px}
+.contact h3 .bi{font-size:18px}
+.contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.footer-copy .bi{color:#68dfd0}
+.more-button .bi{margin-inline:2px}
+
+
+/* Welcome subscription dialog */
+.subscribe-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,22,38,.62);backdrop-filter:blur(5px)}
+.subscribe-overlay[hidden]{display:none}
+.subscribe-dialog{width:min(420px,100%);background:#fff;border:1px solid #e6edf4;border-radius:22px;padding:24px;box-shadow:0 24px 80px #07182b55;position:relative;text-align:center}
+.subscribe-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:#e9f8f1;color:#0b987e;display:grid;place-items:center;font-size:27px}
+.subscribe-dialog h2{font-size:21px;margin:0 0 6px;color:#10243a}
+.subscribe-dialog p{font-size:13px;color:#718096;margin:0 0 16px}
+.subscribe-field{text-align:right;margin:12px 0}
+.subscribe-field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#34465d}
+.subscribe-field input{width:100%;height:46px;border:1px solid #dce5ef;border-radius:11px;padding:0 12px;font:inherit;font-size:14px;outline:none}
+.subscribe-field input:focus{border-color:#0b987e;box-shadow:0 0 0 3px #0b987e18}
+.subscribe-actions{display:grid;gap:9px;margin-top:15px}
+.subscribe-join,.subscribe-close{width:100%;min-height:46px;border:0;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.subscribe-join{background:#0b987e;color:#fff}
+.subscribe-join i{margin-left:6px}
+.subscribe-close{background:#f1f4f8;color:#526276}
+.subscribe-foot{font-size:10px!important;margin:12px 0 0!important}
+@media(max-width:420px){.subscribe-dialog{padding:21px 17px;border-radius:18px}.subscribe-dialog h2{font-size:19px}}
+
+
+/* Refined subscription experience */
+.subscribe-overlay{padding:16px;background:rgba(7,19,34,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.subscribe-dialog{width:min(440px,100%);padding:22px 22px 18px;border:1px solid #e8eef5;border-radius:24px;text-align:right;box-shadow:0 28px 90px #06172b66;overflow:hidden}
+.subscribe-dialog:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0b987e,#2563eb)}
+.subscribe-topline{display:flex;justify-content:space-between;align-items:center;color:#607187;font-size:11px;font-weight:700;margin-bottom:16px}
+.subscribe-topline span{display:flex;align-items:center;gap:6px}.subscribe-topline .bi-stars{color:#0b987e;font-size:14px}
+.subscribe-live{color:#0b987e;background:#eaf8f2;border-radius:20px;padding:5px 9px}.subscribe-live .bi{font-size:7px}
+.subscribe-icon{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(145deg,#e6f8f1,#eaf1ff);color:#0b987e;display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px #d9eee6}
+.subscribe-dialog h2{text-align:center;font-size:23px;letter-spacing:-.4px;margin:0 0 7px;color:#10243a}
+.subscribe-description{text-align:center;font-size:13px;line-height:1.9;color:#718096;margin:0 auto 15px;max-width:340px}
+.subscribe-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 17px}
+.subscribe-benefits div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;background:#f6f9fc;border:1px solid #edf1f6;border-radius:12px;color:#42546b;font-size:10px;font-weight:700;text-align:center}
+.subscribe-benefits i{font-size:17px;color:#2563eb}
+.subscribe-field{margin:11px 0}
+.subscribe-field label{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:6px;color:#34465d}
+.subscribe-field label i{color:#0b987e;font-size:14px}.subscribe-field label span{font-size:10px;color:#96a1af;font-weight:400}
+.subscribe-field input{height:47px;border-radius:12px;background:#fbfcfe;border-color:#e0e7ef;padding:0 13px;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.subscribe-field input:focus{border-color:#0b987e;box-shadow:0 0 0 3px #0b987e17;background:#fff}
+.subscribe-actions{gap:8px;margin-top:16px}
+.subscribe-join,.subscribe-close{min-height:47px;border-radius:12px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,filter .15s}
+.subscribe-join{background:linear-gradient(110deg,#0b987e,#087b70);box-shadow:0 7px 16px #0b987e2b}
+.subscribe-join:active,.subscribe-close:active{transform:scale(.985)}
+.subscribe-join .bi-whatsapp{font-size:17px}.subscribe-join .bi-arrow-left{font-size:13px;margin-right:auto}
+.subscribe-close{min-height:39px;background:transparent;color:#8491a1;font-size:11px}
+.subscribe-foot{text-align:center;font-size:10px!important;line-height:1.7;color:#8b98a8!important;margin:5px 0 0!important}
+.subscribe-foot i{color:#0b987e;margin-left:4px}
+@media(max-width:420px){.subscribe-dialog{padding:20px 16px 14px;border-radius:20px}.subscribe-dialog h2{font-size:21px}.subscribe-benefits div{font-size:9px;padding:9px 2px}}
+
+</style>
+</head>
+<body>
+
+<div class="subscribe-overlay" id="subscribeOverlay" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle" hidden>
+  <div class="subscribe-dialog">
+    <div class="subscribe-topline"><span><i class="bi bi-stars"></i> مجتمع حاسبتي</span><span class="subscribe-live"><i class="bi bi-circle-fill"></i> انضم إلينا</span></div>
+    <div class="subscribe-icon"><i class="bi bi-bell-fill"></i></div>
+    <h2 id="subscribeTitle">خلّك قريب من كل جديد</h2>
+    <p class="subscribe-description">اشترك لتصلك أبرز الفرص والخدمات والتحديثات مباشرة عبر واتساب، بدون ما يفوتك جديد.</p>
+    <div class="subscribe-benefits">
+      <div><i class="bi bi-briefcase-fill"></i><span>فرص وظيفية</span></div>
+      <div><i class="bi bi-stars"></i><span>خدمات وتصاميم</span></div>
+      <div><i class="bi bi-megaphone-fill"></i><span>تنبيهات الجديد</span></div>
+    </div>
+    <div class="subscribe-field">
+      <label for="subscriberName"><i class="bi bi-person"></i> الاسم</label>
+      <input id="subscriberName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك هنا">
+    </div>
+    <div class="subscribe-field">
+      <label for="subscriberInterest"><i class="bi bi-bookmark-star"></i> وش يهمك؟ <span>(اختياري)</span></label>
+      <input id="subscriberInterest" type="text" maxlength="100" placeholder="مثال: الوظائف، التقنية، التصاميم">
+    </div>
+    <div class="subscribe-actions">
+      <button class="subscribe-join" type="button" id="subscribeJoin"><i class="bi bi-whatsapp"></i> انضم للقائمة عبر واتساب <i class="bi bi-arrow-left"></i></button>
+      <button class="subscribe-close" type="button" id="subscribeClose"><i class="bi bi-x-lg"></i> ليس الآن</button>
+    </div>
+    <p class="subscribe-foot"><i class="bi bi-shield-check"></i> لن تُرسل رسائل إلا عن الجديد، ويمكنك إيقاف المتابعة متى رغبت.</p>
+  </div>
+</div>
+
+
+<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="index.html"><i class="bi bi-house"></i> الرئيسية</a><a href="#calculator"><i class="bi bi-calculator"></i> الحاسبة</a></div>
+</div></div></nav></div></header>
+<main class="container">
+<section class="panel" id="calculator">
+<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> حاسبة الكهرباء</h2></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">السكني</span></div>
+<div class="form-grid">
+<div class="field"><label for="usage"><i class="bi bi-lightning-charge"></i> الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal">
+<div class="usage-simulator">
+  <div class="simulator-heading"><span><i class="bi bi-sliders"></i> محاكي الاستهلاك</span><strong id="usageLive">850 ك.و.س</strong></div>
+  <input id="usageRange" class="usage-range" type="range" min="0" max="20000" step="50" value="850" aria-label="حرّك شريط الاستهلاك">
+  <div class="range-labels"><span>0</span><span>20,000 ك.و.س</span></div>
+  <div class="simulator-result"><span>فاتورتك الجديدة المتوقعة</span><strong id="simulatedBill">—</strong></div>
+</div>
+<div class="consumption-review" aria-live="polite">
+  <div class="review-top">
+    <div><span class="review-kicker"><i class="bi bi-activity"></i> مراجعة الاستهلاك</span><strong id="usageLevel" class="level-badge level-medium">متوسط</strong></div>
+    <div class="daily-average"><small>متوسط الاستهلاك اليومي</small><strong id="dailyUsage">—</strong></div>
+  </div>
+  <div class="usage-chart" role="img" aria-label="مؤشر مستوى الاستهلاك">
+    <div class="chart-track"><span class="zone-low"></span><span class="zone-medium"></span><span class="zone-high"></span><span class="zone-very-high"></span><i id="usageMarker" class="chart-marker"></i></div>
+    <div class="chart-labels"><span>منخفض</span><span>متوسط</span><span>مرتفع</span><span>مرتفع جداً</span></div>
+  </div>
+  <div class="review-message"><i id="reviewIcon" class="bi bi-check-circle-fill"></i><span id="reviewText">استهلاكك ضمن المستوى المتوسط.</span></div>
+  <div class="review-tip" id="reviewTip">راقب الأجهزة ذات التشغيل الطويل لتقليل الاستهلاك.</div>
+  <small class="review-note">المؤشر إرشادي للمقارنة الشهرية (30 يوماً)، وليس تصنيفاً رسمياً من شركة الكهرباء.</small>
+</div>
+<div class="hint">اكتب الاستهلاك أو حرّك الشريط لمشاهدة الفاتورة تتغير مباشرة.</div></div>
+<div class="field"><label for="sector"><i class="bi bi-building"></i> القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker"><i class="bi bi-toggles"></i> سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
+<div class="field"><label for="days"><i class="bi bi-calendar3"></i> عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
+<div class="field"><label for="vat"><i class="bi bi-percent"></i> ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
+</div>
+<div class="compare">
+<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span><i class="bi bi-lightning"></i> قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span><i class="bi bi-speedometer2"></i> خدمة العداد السابقة (تقديرية)</span><b id="oldFixed">—</b></div><div class="rowline"><span><i class="bi bi-percent"></i> الضريبة</span><b id="oldTax">—</b></div></article>
+<article class="card new"><h3><i class="bi bi-lightning-charge-fill"></i> التعرفة الجديدة</h3><small>ابتداءً من 1 يناير 2027</small><div class="amount" id="newTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="newEnergy">—</b></div><div class="rowline"><span><i class="bi bi-receipt"></i> التعرفة الثابتة</span><b id="newFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="newTax">—</b></div></article>
+</div>
+<div class="result"><div><small><i class="bi bi-arrow-left-right"></i> الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small><i class="bi bi-plug"></i> التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
+<div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
+<p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
+</section>
+<section class="services" id="services"><div class="center"><h2>خدمات إضافية</h2></div>
+<div class="service-grid">
+<article class="service"><i class="bi bi-file-earmark-person"></i><h3><i class="bi bi-file-earmark-person"></i> إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-palette"></i><h3><i class="bi bi-palette"></i> تصاميم إبداعية</h3><p>إعلانات وبطاقات تعريفية ومحتوى بصري.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20تصميم">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-code-slash"></i><h3><i class="bi bi-code-slash"></i> تصميم صفحات ويب</h3><p>صفحات تعريفية ومواقع متجاوبة مع الجوال.</p><a href="https://wa.me/966538243481?text=أرغب%20بتصميم%20صفحة%20ويب">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-briefcase"></i><h3><i class="bi bi-briefcase"></i> التقديم على الوظائف</h3><p>تجهيز بيانات التقديم والبحث عن الفرص.</p><a href="https://wa.me/966538243481?text=أرغب%20بخدمة%20التقديم%20على%20الوظائف">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-person-vcard"></i><h3><i class="bi bi-person-vcard"></i> خدمات أبشر</h3><p>مساعدة وإرشاد للخدمات الإلكترونية دون طلب كلمة المرور أو رمز التحقق.</p><a href="https://wa.me/966538243481?text=أرغب%20بالاستفسار%20عن%20خدمات%20أبشر">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-globe2"></i><h3><i class="bi bi-globe2"></i> خدمات إلكترونية عامة</h3><p>تنسيق ملفات وتعبئة نماذج وتحويل مستندات.</p><a href="https://wa.me/966538243481?text=أرغب%20بالخدمات%20الإلكترونية%20العامة">اطلب الخدمة ←</a></article>
+</div>
+<div class="contact"><div><h3><i class="bi bi-chat-dots"></i> تحتاج خدمة؟ تواصل معنا</h3><p>للطلب والاستفسار عبر واتساب أو الاتصال.</p></div><div class="contact-actions"><a href="https://wa.me/966538243481" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> واتساب 0538243481</a><a href="tel:0538243481"><i class="bi bi-telephone"></i> اتصال</a></div></div>
+</section></main>
+<footer class="site-footer">
+  <div class="footer-stats" aria-label="إحصائيات زوار الموقع">
+    <div class="footer-stat"><i class="bi bi-people"></i><strong id="activeVisitors">—</strong><span>المتواجدون الآن</span></div>
+    <div class="footer-stat"><i class="bi bi-person-check"></i><strong id="uniqueVisitors">—</strong><span>إجمالي الزوار</span></div>
+    <div class="footer-stat"><i class="bi bi-eye"></i><strong id="totalVisits">—</strong><span>إجمالي الزيارات</span></div>
+  </div>
+  <div id="visitorStatus" class="footer-status" role="status">جارٍ تحميل الإحصائيات…</div>
+  <div class="footer-copy"><i class="bi bi-lightning-charge-fill"></i> © <span id="year"></span> مَعين — جميع الحقوق محفوظة</div>
+</footer>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const money=value=>new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0)+' ر.س';
+const tariffs={
+ residential:{label:'السكني',old:[18,30],now:[21,33],oldMeter:[10,15,21,25],fixed:[70,80,90,100]},
+ commercial:{label:'التجاري',old:[22,32],now:[25,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ agricultural:{label:'الزراعي',old:[18,22],now:[19,23],oldMeter:[10,15,21,25],fixed:[140,160,180,200]},
+ charity:{label:'الجمعيات الخيرية',old:[16,20],now:[17,21],oldMeter:[10,15,21,25],fixed:[140,160,180,200]},
+ industrial:{label:'الصناعي',old:[20,20],now:[23,23],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ government:{label:'الحكومي',old:[32,32],now:[35,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]},
+ private:{label:'المنشآت الصحية والتعليمية الأهلية',old:[18,18],now:[25,35],oldMeter:[10,15,21,25],fixed:[350,500,700,900]}
+};
+function tierIndex(breaker){return breaker<100?0:breaker<200?1:breaker<300?2:3;}
+function energy(usage,rates){return (Math.min(usage,6000)*rates[0]+Math.max(0,usage-6000)*rates[1])/100;}
+function calculate(){
+ const usage=Math.max(0,Number(el('usage').value)||0);
+ const breaker=Number(el('breaker').value)||50;
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
+ const key=el('sector').value;
+ const t=tariffs[key]||tariffs.residential;
+ const i=tierIndex(breaker);
+ const oldEnergy=energy(usage,t.old);
+ const newEnergy=energy(usage,t.now);
+ const oldFixed=t.oldMeter[i]*(days/30);
+ const newFixed=t.fixed[i]*(days/30);
+ const oldSubtotal=oldEnergy+oldFixed, newSubtotal=newEnergy+newFixed;
+ const oldTax=oldSubtotal*vat/100, newTax=newSubtotal*vat/100;
+ const oldTotal=oldSubtotal+oldTax, newTotal=newSubtotal+newTax;
+ el('oldEnergy').textContent=money(oldEnergy);
+ el('oldFixed').textContent=money(oldFixed);
+ el('oldTax').textContent=money(oldTax);
+ el('oldTotal').textContent=money(oldTotal);
+ el('newEnergy').textContent=money(newEnergy);
+ el('newFixed').textContent=money(newFixed);
+ el('newTax').textContent=money(newTax);
+ el('newTotal').textContent=money(newTotal);
+ const diff=newTotal-oldTotal;
+ el('difference').textContent=(diff>0?'+':diff<0?'−':'')+money(Math.abs(diff));
+ el('differenceNote').textContent=diff>0?'الزيادة المتوقعة وفق التعرفة الجديدة.':diff<0?'التعرفة الجديدة أقل في هذا السيناريو.':'لا يوجد فرق بين الفاتورتين.';
+ el('fixedTier').textContent=money(newFixed);
+ el('sectorBadge').textContent=t.label;
+ syncSimulator();
+}
+const usageRange=el('usageRange');
+const usageLive=el('usageLive');
+const simulatedBill=el('simulatedBill');
+function updateConsumptionReview(value){
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const monthly=value*30/days;
+ const daily=value/days;
+ let level,cls,message,tip,icon,color;
+ if(monthly<600){level='منخفض';cls='level-low';message='ممتاز! استهلاكك الشهري منخفض.';tip='حافظ على هذا المستوى، وأطفئ الأجهزة والإنارة عند عدم الحاجة.';icon='bi-check-circle-fill';color='#16834a';}
+ else if(monthly<2000){level='متوسط';cls='level-medium';message='استهلاكك متوسط؛ توجد فرصة بسيطة للتوفير.';tip='اضبط المكيف على 24° ونظّف الفلاتر وأطفئ وضع الاستعداد للأجهزة.';icon='bi-info-circle-fill';color='#a66b00';}
+ else if(monthly<6000){level='مرتفع';cls='level-high';message='استهلاكك مرتفع ويستحق المراجعة.';tip='راجع تشغيل المكيفات وسخانات المياه، وابحث عن الأجهزة الأعلى استهلاكاً.';icon='bi-exclamation-circle-fill';color='#c45b16';}
+ else{level='مرتفع جداً';cls='level-very-high';message='استهلاكك مرتفع جداً؛ راجع أسباب الاستهلاك.';tip='افحص العزل والتكييف والأجهزة ذات الأحمال العالية، وقارن قراءة العداد الفعلية.';icon='bi-exclamation-triangle-fill';color='#c62828';}
+ const badge=el('usageLevel');badge.textContent=level;badge.className='level-badge '+cls;
+ el('dailyUsage').textContent=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:1}).format(daily)+' ك.و.س/يوم';
+ el('reviewText').textContent=message;el('reviewTip').textContent=tip;
+ const reviewIcon=el('reviewIcon');reviewIcon.className='bi '+icon;reviewIcon.style.color=color;
+ const position=Math.max(0,Math.min(100,monthly/8000*100));
+ el('usageMarker').style.right=position+'%';
+}
+function syncSimulator(){
+ const value=Math.max(0,Number(el('usage').value)||0);
+ updateConsumptionReview(value);
+ usageRange.value=String(Math.min(20000,value));
+ usageLive.textContent=new Intl.NumberFormat('ar-SA').format(value)+' ك.و.س';
+ const sector=tariffs[el('sector').value]||tariffs.residential;
+ const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+ const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
+ const idx=tierIndex(Number(el('breaker').value)||50);
+ const subtotal=energy(value,sector.now)+sector.fixed[idx]*(days/30);
+ simulatedBill.textContent=money(subtotal*(1+vat/100));
+}
+usageRange.addEventListener('input',()=>{el('usage').value=usageRange.value;calculate();});
+el('usage').addEventListener('input',()=>{calculate();});
+['usage','sector','breaker','days','vat'].filter(id=>id!=='usage').forEach(id=>el(id).addEventListener('input',calculate));
+el('calculate').addEventListener('click',calculate);
+el('reset').addEventListener('click',()=>{el('usage').value=850;el('sector').value='residential';el('breaker').value='50';el('days').value=30;el('vat').value=15;calculate();});
+el('print').addEventListener('click',()=>window.print());
+el('year').textContent=new Date().getFullYear();
+calculate();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  const SUPABASE_URL = 'https://qyzmlwtvzzgooccqxglq.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Mcev7qFw9oLWgKO7GBT8Kg_nHvaQ3ES';
+  const statusEl = document.getElementById('visitorStatus');
+  const numberFormat = new Intl.NumberFormat('ar-SA');
+  function makeUUID(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i=0;i<16;i++) bytes[i] = Math.floor(Math.random()*256);
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    const h = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function storedId(storage, key){
+    try { let value = storage.getItem(key); if (!value) { value = makeUUID(); storage.setItem(key,value); } return value; }
+    catch (_) { return makeUUID(); }
+  }
+  const visitorId = storedId(window.localStorage, 'hasibati_visitor_id');
+  const sessionId = storedId(window.sessionStorage, 'hasibati_session_id');
+  async function updateStats(){
+    try {
+      const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/track_web_calculator_visit', {
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_visitor_id:visitorId,p_session_id:sessionId}),
+        cache:'no-store'
+      });
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      const data = await response.json();
+      const stats = Array.isArray(data) ? data[0] : data;
+      if (!stats) throw new Error('Empty stats');
+      document.getElementById('activeVisitors').textContent = numberFormat.format(stats.active_now || 0);
+      document.getElementById('uniqueVisitors').textContent = numberFormat.format(stats.unique_visitors || 0);
+      document.getElementById('totalVisits').textContent = numberFormat.format(stats.total_visits || 0);
+      statusEl.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA');
+    } catch (error) {
+      statusEl.textContent = 'تعذر تحميل الإحصائيات حالياً؛ ستتم إعادة المحاولة تلقائياً.';
+    }
+  }
+  updateStats();
+  window.setInterval(updateStats, 60000);
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  // أضف الصفحات المستقلة هنا، مثال:
+  // { title: 'حاسبة أخرى', url: 'calculator2.html', icon: 'bi-calculator' }
+  const EXTRA_PAGES = [];
+  const button = document.getElementById('moreButton');
+  const menu = document.getElementById('moreMenu');
+  if (!button || !menu) return;
+  if (EXTRA_PAGES.length) {
+    menu.innerHTML = EXTRA_PAGES.map(page =>
+      '<a href="' + String(page.url).replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '"><i class="bi ' +
+      String(page.icon || 'bi-file-earmark').replace(/[^a-z0-9-]/gi,'') +
+      '"></i> ' + String(page.title).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</a>'
+    ).join('');
+  }
+  button.addEventListener('click', function(event){
+    event.stopPropagation();
+    const open = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function(event){
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  const overlay=document.getElementById('subscribeOverlay');
+  const nameInput=document.getElementById('subscriberName');
+  const interestInput=document.getElementById('subscriberInterest');
+  const closeButton=document.getElementById('subscribeClose');
+  const joinButton=document.getElementById('subscribeJoin');
+  if(!overlay||!nameInput||!closeButton||!joinButton)return;
+  const storageKey='hasibati_subscription_prompt_closed';
+  function closeDialog(){
+    overlay.hidden=true;
+    try{sessionStorage.setItem(storageKey,'1');}catch(_){}
+  }
+  closeButton.addEventListener('click',closeDialog);
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeDialog();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!overlay.hidden)closeDialog();});
+  joinButton.addEventListener('click',function(){
+    const name=nameInput.value.trim();
+    const interest=interestInput.value.trim();
+    if(!name){nameInput.focus();nameInput.setCustomValidity('اكتب اسمك لإكمال الاشتراك');nameInput.reportValidity();return;}
+    nameInput.setCustomValidity('');
+    const message=[
+      'السلام عليكم ورحمة الله وبركاته',
+      '',
+      'أرغب بالانضمام إلى قائمة مجتمع حاسبتي ليصلني كل جديد من الفرص والخدمات.',
+      '',
+      '👤 الاسم: '+name,
+      '🎯 مجال الاهتمام: '+(interest||'الوظائف والخدمات العامة'),
+      '',
+      '📩 أرجو إضافتي للقائمة وإشعاري بالتحديثات والفرص الجديدة.',
+      'شكراً لكم 🌟'
+    ].join('\n');
+    const url='https://api.whatsapp.com/send?phone=966538243481&text='+encodeURIComponent(message);
+    // الانتقال في نفس الصفحة أكثر موثوقية على Safari وداخل متصفح تطبيق ChatGPT؛
+    // واتساب يعرض الرسالة جاهزة، ويضغط المستخدم إرسال بنفسه.
+    window.location.href=url;
+  });
+  try{
+    if(!sessionStorage.getItem(storageKey)){
+      window.setTimeout(function(){overlay.hidden=false;nameInput.focus({preventScroll:true});},450);
+    }
+  }catch(_){window.setTimeout(function(){overlay.hidden=false;},450);}
+})();
+</script>
+
+</body>
+</html>
