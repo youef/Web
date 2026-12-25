@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>حاسبتي | حاسبة فاتورة الكهرباء والخدمات الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--navy:#10243a;--blue:#2463eb;--teal:#0b987e;--ink:#1c2d42;--muted:#718096;--line:#e7edf4;--bg:#f4f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}.container{width:min(1080px,calc(100% - 30px));margin:auto}
+.top{background:#0b1c2d;color:#dce8f8;padding:8px 0;font-size:12px}.top .container,.nav,.section-head,.contact,.contact-actions,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(125deg,#10243a,#17476b);color:#fff}.nav{padding:20px 0}.brand{font-size:20px;font-weight:700}.brand i{color:#68dfd0;margin-left:8px}.nav a{color:#dce8f8;text-decoration:none}.hero{padding:28px 0 72px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.35;margin:10px 0}.hero p{color:#c8d7e8;margin:0;max-width:680px}.pill{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:5px 12px;color:#9aeee4;font-size:12px}
+main{margin-top:-38px;position:relative;padding-bottom:45px}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,30px);box-shadow:0 15px 45px #18324e12}.section-head{margin-bottom:20px}.section-head h2{font-size:21px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.form-grid,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.field input,.field select{width:100%;height:49px;border:1px solid #dce5ef;border-radius:11px;background:#fbfcfe;padding:0 13px;font:inherit;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb16}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.compare{margin-top:20px}.card{border:1px solid var(--line);background:#fbfcfe;border-radius:16px;padding:18px}.card.new{background:#effaf6;border-color:#cceee2}.card h3{font-size:15px;margin:0 0 3px}.card small{color:var(--muted)}.amount{font-size:30px;font-weight:700;margin:7px 0;color:#30445c}.new .amount{color:#087e65}.rowline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e6edf3;padding:7px 0;font-size:12px}.rowline span{color:#687b90}.result{margin-top:18px;background:linear-gradient(120deg,#10243a,#17476b);color:white;border-radius:16px;padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.result .amount{color:#fff;font-size:34px}.result small{color:#c6d8e9}.actions{justify-content:flex-start;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 17px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f7;color:#34475e}.notice{font-size:11px;color:#718096;margin-top:14px}
+.services{padding:48px 0 15px}.center{text-align:center}.center h2{margin:6px 0}.center p{color:var(--muted);font-size:13px;margin:0 0 22px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.service i{font-size:22px;color:var(--blue)}.service h3{font-size:15px;margin:7px 0 3px}.service p{font-size:12px;color:var(--muted);margin:0 0 10px}.service a{color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
+.contact{margin-top:25px;background:linear-gradient(110deg,#0b987e,#087b80);border-radius:17px;padding:22px;color:#fff}.contact h3{margin:0}.contact p{font-size:12px;color:#d9f5ee;margin:3px 0 0}.contact a{background:#fff;color:#087b70;border-radius:9px;padding:9px 13px;text-decoration:none;font-size:12px;font-weight:700}
+footer{background:#10243a;color:#c4d2e0;text-align:center;padding:18px;font-size:11px}
+@media(max-width:650px){.form-grid,.compare{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:22px 0 65px}.result{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.service-grid{grid-template-columns:1fr}.top .container{font-size:10px}.contact{align-items:flex-start}.contact-actions{width:100%}.contact-actions a{flex:1;text-align:center}}
+@media print{body{background:#fff}.top,.nav,.hero,.services,.contact,footer,.actions{display:none!important}main{margin:0}.panel{box-shadow:none;border:0}.result{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="top"><div class="container"><span><i class="bi bi-lightning-charge-fill"></i> حاسبة تقديرية لفاتورة الكهرباء</span><span>خدمات إلكترونية وتصميم رقمي</span></div></div>
+<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a></div></nav><div class="hero"><span class="pill">احسبها بسهولة ووضوح</span><h1>حاسبة فاتورة الكهرباء<br>وخدماتك الرقمية في مكان واحد</h1><p>أدخل استهلاكك وسعة القاطع وعدد أيام الفاتورة لمقارنة التعرفة القديمة والجديدة، مع ضريبة القيمة المضافة.</p></div></div></header>
+<main class="container">
+<section class="panel" id="calculator">
+<div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> مقارنة الفاتورة القديمة والجديدة</h2><p>تتحدث النتائج مباشرة عند تغيير أي قيمة.</p></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0">القطاع السكني</span></div>
+<div class="form-grid">
+<div class="field"><label for="usage">الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
+<div class="field"><label for="breaker">سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>50 أمبير</option><option value="100">100 أمبير</option><option value="200">200 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
+<div class="field"><label for="days">عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
+<div class="field"><label for="vat">ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
+</div>
+<div class="compare">
+<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span>خدمة العداد</span><b id="oldFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="oldTax">—</b></div></article>
+<article class="card new"><h3><i class="bi bi-lightning-charge-fill"></i> التعرفة الجديدة</h3><small>ابتداءً من 1 يناير 2027</small><div class="amount" id="newTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="newEnergy">—</b></div><div class="rowline"><span>التعرفة الثابتة</span><b id="newFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="newTax">—</b></div></article>
+</div>
+<div class="result"><div><small>الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small>التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
+<div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
+<p class="notice"><i class="bi bi-info-circle"></i> حسبة تقديرية للقطاع السكني. القديمة: 18 هللة لأول 6,000 ك.و.س و30 هللة لما زاد. الجديدة: 21 هللة لأول 6,000 و33 هللة لما زاد. رسوم خدمة العداد القديمة مقدّرة بـ10 ريالات لأقل من 100 أمبير، و15 من 100 إلى أقل من 200، و21 من 200 إلى أقل من 300، و25 لما فوق ذلك. التعرفة الثابتة الجديدة: 70 / 80 / 90 / 100 ريال حسب فئة القاطع. راجع فاتورتك والتعرفة الرسمية للتأكد من الرسوم.</p>
+</section>
+<section class="services" id="services"><div class="center"><span style="color:#2463eb;font-weight:700;font-size:12px">خدمات إلكترونية عامة</span><h2>ننجز لك خدماتك بكل سهولة</h2><p>خدمات رقمية ومساندة للأفراد، مع اهتمام بالتنسيق وجودة التنفيذ.</p></div>
+<div class="service-grid">
+<article class="service"><i class="bi bi-file-earmark-person"></i><h3>إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-palette"></i><h3>تصاميم إبداعية</h3><p>إعلانات وبطاقات تعريفية ومحتوى بصري.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20تصميم">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-code-slash"></i><h3>تصميم صفحات ويب</h3><p>صفحات تعريفية ومواقع متجاوبة مع الجوال.</p><a href="https://wa.me/966538243481?text=أرغب%20بتصميم%20صفحة%20ويب">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-briefcase"></i><h3>التقديم على الوظائف</h3><p>تجهيز بيانات التقديم والبحث عن الفرص.</p><a href="https://wa.me/966538243481?text=أرغب%20بخدمة%20التقديم%20على%20الوظائف">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-person-vcard"></i><h3>خدمات أبشر</h3><p>مساعدة وإرشاد للخدمات الإلكترونية دون طلب كلمة المرور أو رمز التحقق.</p><a href="https://wa.me/966538243481?text=أرغب%20بالاستفسار%20عن%20خدمات%20أبشر">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-globe2"></i><h3>خدمات إلكترونية عامة</h3><p>تنسيق ملفات وتعبئة نماذج وتحويل مستندات.</p><a href="https://wa.me/966538243481?text=أرغب%20بالخدمات%20الإلكترونية%20العامة">اطلب الخدمة ←</a></article>
+</div>
+<div class="contact"><div><h3>تحتاج خدمة؟ تواصل معنا</h3><p>للطلب والاستفسار عبر واتساب أو الاتصال.</p></div><div class="contact-actions"><a href="https://wa.me/966538243481" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> واتساب 0538243481</a><a href="tel:0538243481"><i class="bi bi-telephone"></i> اتصال</a></div></div>
+</section></main>
+<footer>© <span id="year"></span> حاسبتي — جميع الحقوق محفوظة</footer>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const money=value=>new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0)+' ر.س';
+function calculate(){
+const usage=Math.max(0,Number(el('usage').value)||0);
+const breaker=Number(el('breaker').value)||50;
+const days=Math.min(90,Math.max(1,Number(el('days').value)||30));
+const vat=Math.min(100,Math.max(0,Number(el('vat').value)||0));
+const oldEnergy=Math.min(usage,6000)*0.18+Math.max(0,usage-6000)*0.30;
+const oldFee=breaker<100?10:breaker<200?15:breaker<300?21:25;
+const newEnergy=Math.min(usage,6000)*0.21+Math.max(0,usage-6000)*0.33;
+const newFee=(breaker<100?70:breaker<200?80:breaker<300?90:100)*(days/30);
+const oldFixed=oldFee*(days/30);
+const oldSubtotal=oldEnergy+oldFixed;
+const newSubtotal=newEnergy+newFee;
+const oldTax=oldSubtotal*vat/100;
+const newTax=newSubtotal*vat/100;
+const oldTotal=oldSubtotal+oldTax;
+const newTotal=newSubtotal+newTax;
+el('oldEnergy').textContent=money(oldEnergy);
+el('oldFixed').textContent=money(oldFixed);
+el('oldTax').textContent=money(oldTax);
+el('oldTotal').textContent=money(oldTotal);
+el('newEnergy').textContent=money(newEnergy);
+el('newFixed').textContent=money(newFee);
+el('newTax').textContent=money(newTax);
+el('newTotal').textContent=money(newTotal);
+const diff=newTotal-oldTotal;
+el('difference').textContent=(diff>0?'+':diff<0?'−':'')+money(Math.abs(diff));
+el('differenceNote').textContent=diff>0?'الزيادة المتوقعة في التعرفة الجديدة.':diff<0?'التعرفة الجديدة أقل في هذا السيناريو.':'لا يوجد فرق بين الفاتورتين.';
+el('fixedTier').textContent=money(newFee);
+}
+['usage','breaker','days','vat'].forEach(id=>el(id).addEventListener('input',calculate));
+el('calculate').addEventListener('click',calculate);
+el('reset').addEventListener('click',()=>{el('usage').value=850;el('breaker').value='50';el('days').value=30;el('vat').value=15;calculate();});
+el('print').addEventListener('click',()=>window.print());
+el('year').textContent=new Date().getFullYear();
+calculate();
+})();
+</script>
+</body>
+</html>
