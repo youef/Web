@@ -124,11 +124,33 @@ footer{padding:18px 12px}
  .result{flex-direction:column;align-items:flex-start}
 }
 
+
+/* Consistent icon system */
+.bi{display:inline-block;vertical-align:-.12em;line-height:1}
+.nav-links>a{display:inline-flex;align-items:center;gap:5px}
+.nav-links>a .bi{font-size:14px;color:#0b987e}
+.field label{display:flex;align-items:center;gap:7px}
+.field label .bi{font-size:15px;color:#2563eb;width:17px;text-align:center}
+.rowline span{display:inline-flex;align-items:center;gap:6px}
+.rowline span .bi{color:#7890aa;font-size:13px}
+.card h3 .bi{margin-left:4px;color:#2563eb}
+.card.new h3 .bi{color:#0b987e}
+.result small .bi{margin-left:4px;color:#8ce5d4}
+.service h3{display:flex;align-items:center;gap:6px}
+.service h3 .bi{font-size:14px;color:#2563eb}
+.service>a{display:inline-flex;align-items:center;gap:5px}
+.service>a:after{content:"";display:inline-block;width:5px;height:5px;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(-45deg)}
+.contact h3{display:flex;align-items:center;gap:7px}
+.contact h3 .bi{font-size:18px}
+.contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.footer-copy .bi{color:#68dfd0}
+.more-button .bi{margin-inline:2px}
+
 </style>
 </head>
 <body>
 
-<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="#calculator">الحاسبة</a>　<a href="#services">الخدمات</a><div class="more-wrap">
+<header><div class="container"><nav class="nav"><a class="brand" href="#"><i class="bi bi-lightning-charge-fill"></i> حاسبتي</a><div class="nav-links"><a href="#calculator"><i class="bi bi-calculator"></i> الحاسبة</a>　<a href="#services"><i class="bi bi-grid"></i> الخدمات</a><div class="more-wrap">
   <button type="button" class="more-button" id="moreButton" aria-expanded="false"><i class="bi bi-grid"></i> المزيد <i class="bi bi-chevron-down"></i></button>
   <div class="more-menu" id="moreMenu">
     <span class="empty">لا توجد صفحات إضافية حالياً</span>
@@ -138,29 +160,29 @@ footer{padding:18px 12px}
 <section class="panel" id="calculator">
 <div class="section-head"><div><h2><i class="bi bi-calculator" style="color:#2463eb"></i> حاسبة الكهرباء</h2></div><span class="pill" style="background:#eafaf5;color:#087e65;border:0" id="sectorBadge">السكني</span></div>
 <div class="form-grid">
-<div class="field"><label for="usage">الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
-<div class="field"><label for="sector">القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker">سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
-<div class="field"><label for="days">عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
-<div class="field"><label for="vat">ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
+<div class="field"><label for="usage"><i class="bi bi-lightning-charge"></i> الاستهلاك (كيلوواط ساعة)</label><input id="usage" type="number" min="0" step="1" value="850" inputmode="decimal"><div class="hint">تجد الاستهلاك في تفاصيل فاتورتك.</div></div>
+<div class="field"><label for="sector"><i class="bi bi-building"></i> القطاع</label><select id="sector"><option value="residential">السكني</option><option value="commercial">التجاري</option><option value="agricultural">الزراعي</option><option value="charity">الجمعيات الخيرية</option><option value="industrial">الصناعي</option><option value="government">الحكومي</option><option value="private">المنشآت الصحية والتعليمية الأهلية</option></select><div class="hint">تتغير شرائح الاستهلاك والرسم الثابت تلقائياً حسب القطاع.</div></div><div class="field"><label for="breaker"><i class="bi bi-toggles"></i> سعة القاطع الرئيسي</label><select id="breaker"><option value="50" selected>من 20 إلى أقل من 100 أمبير (مثال: 50)</option><option value="100">من 100 إلى أقل من 200 أمبير</option><option value="200">من 200 إلى أقل من 300 أمبير</option><option value="300">300 أمبير فأكثر</option></select><div class="hint">اختر أقرب فئة مطابقة لقاطعك.</div></div>
+<div class="field"><label for="days"><i class="bi bi-calendar3"></i> عدد أيام الفاتورة</label><input id="days" type="number" min="1" max="90" value="30" inputmode="numeric"></div>
+<div class="field"><label for="vat"><i class="bi bi-percent"></i> ضريبة القيمة المضافة (%)</label><input id="vat" type="number" min="0" max="100" step=".1" value="15" inputmode="decimal"></div>
 </div>
 <div class="compare">
-<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span>خدمة العداد السابقة (تقديرية)</span><b id="oldFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="oldTax">—</b></div></article>
-<article class="card new"><h3><i class="bi bi-lightning-charge-fill"></i> التعرفة الجديدة</h3><small>ابتداءً من 1 يناير 2027</small><div class="amount" id="newTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="newEnergy">—</b></div><div class="rowline"><span>التعرفة الثابتة</span><b id="newFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="newTax">—</b></div></article>
+<article class="card"><h3><i class="bi bi-clock-history"></i> التعرفة القديمة</h3><small>حتى 31 ديسمبر 2026</small><div class="amount" id="oldTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span><i class="bi bi-lightning"></i> قيمة الاستهلاك</span><b id="oldEnergy">—</b></div><div class="rowline"><span><i class="bi bi-speedometer2"></i> خدمة العداد السابقة (تقديرية)</span><b id="oldFixed">—</b></div><div class="rowline"><span><i class="bi bi-percent"></i> الضريبة</span><b id="oldTax">—</b></div></article>
+<article class="card new"><h3><i class="bi bi-lightning-charge-fill"></i> التعرفة الجديدة</h3><small>ابتداءً من 1 يناير 2027</small><div class="amount" id="newTotal">—</div><small>الإجمالي شامل الضريبة</small><div class="rowline"><span>قيمة الاستهلاك</span><b id="newEnergy">—</b></div><div class="rowline"><span><i class="bi bi-receipt"></i> التعرفة الثابتة</span><b id="newFixed">—</b></div><div class="rowline"><span>الضريبة</span><b id="newTax">—</b></div></article>
 </div>
-<div class="result"><div><small>الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small>التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
+<div class="result"><div><small><i class="bi bi-arrow-left-right"></i> الفرق بين الفاتورتين</small><div class="amount" id="difference">—</div><small id="differenceNote">مقارنة على نفس الاستهلاك وعدد الأيام.</small></div><div><small><i class="bi bi-plug"></i> التعرفة الجديدة للقاطع المحدد</small><div id="fixedTier" style="font-size:20px;font-weight:700">—</div></div></div>
 <div class="actions"><button type="button" class="btn primary" id="calculate"><i class="bi bi-arrow-repeat"></i> تحديث الحسبة</button><button type="button" class="btn secondary" id="reset"><i class="bi bi-arrow-counterclockwise"></i> إعادة الضبط</button><button type="button" class="btn secondary" id="print"><i class="bi bi-printer"></i> طباعة</button></div>
 <p class="notice"><i class="bi bi-info-circle"></i> الأسعار الجديدة اعتباراً من 1 يناير 2027 وغير شاملة الضريبة قبل إضافتها في الحاسبة. الرسوم القديمة لخدمة العداد تقديرية وليست جزءاً من جدول التعرفة الجديدة؛ قد تختلف بحسب بيانات اشتراكك. لا تشمل الحاسبة تعرفة الاستهلاك الكثيف أو الحالات/الاستثناءات الخاصة. المرجع: <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2/" target="_blank" rel="noopener">جدول التعرفة المعدلة الرسمي</a>.</p>
 </section>
 <section class="services" id="services"><div class="center"><h2>خدمات إضافية</h2></div>
 <div class="service-grid">
-<article class="service"><i class="bi bi-file-earmark-person"></i><h3>إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
-<article class="service"><i class="bi bi-palette"></i><h3>تصاميم إبداعية</h3><p>إعلانات وبطاقات تعريفية ومحتوى بصري.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20تصميم">اطلب الخدمة ←</a></article>
-<article class="service"><i class="bi bi-code-slash"></i><h3>تصميم صفحات ويب</h3><p>صفحات تعريفية ومواقع متجاوبة مع الجوال.</p><a href="https://wa.me/966538243481?text=أرغب%20بتصميم%20صفحة%20ويب">اطلب الخدمة ←</a></article>
-<article class="service"><i class="bi bi-briefcase"></i><h3>التقديم على الوظائف</h3><p>تجهيز بيانات التقديم والبحث عن الفرص.</p><a href="https://wa.me/966538243481?text=أرغب%20بخدمة%20التقديم%20على%20الوظائف">اطلب الخدمة ←</a></article>
-<article class="service"><i class="bi bi-person-vcard"></i><h3>خدمات أبشر</h3><p>مساعدة وإرشاد للخدمات الإلكترونية دون طلب كلمة المرور أو رمز التحقق.</p><a href="https://wa.me/966538243481?text=أرغب%20بالاستفسار%20عن%20خدمات%20أبشر">اطلب الخدمة ←</a></article>
-<article class="service"><i class="bi bi-globe2"></i><h3>خدمات إلكترونية عامة</h3><p>تنسيق ملفات وتعبئة نماذج وتحويل مستندات.</p><a href="https://wa.me/966538243481?text=أرغب%20بالخدمات%20الإلكترونية%20العامة">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-file-earmark-person"></i><h3><i class="bi bi-file-earmark-person"></i> إنشاء سيرة ذاتية</h3><p>سيرة احترافية ومنظمة ومتوافقة مع أنظمة ATS.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20إنشاء%20سيرة%20ذاتية">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-palette"></i><h3><i class="bi bi-palette"></i> تصاميم إبداعية</h3><p>إعلانات وبطاقات تعريفية ومحتوى بصري.</p><a href="https://wa.me/966538243481?text=أرغب%20بطلب%20تصميم">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-code-slash"></i><h3><i class="bi bi-code-slash"></i> تصميم صفحات ويب</h3><p>صفحات تعريفية ومواقع متجاوبة مع الجوال.</p><a href="https://wa.me/966538243481?text=أرغب%20بتصميم%20صفحة%20ويب">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-briefcase"></i><h3><i class="bi bi-briefcase"></i> التقديم على الوظائف</h3><p>تجهيز بيانات التقديم والبحث عن الفرص.</p><a href="https://wa.me/966538243481?text=أرغب%20بخدمة%20التقديم%20على%20الوظائف">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-person-vcard"></i><h3><i class="bi bi-person-vcard"></i> خدمات أبشر</h3><p>مساعدة وإرشاد للخدمات الإلكترونية دون طلب كلمة المرور أو رمز التحقق.</p><a href="https://wa.me/966538243481?text=أرغب%20بالاستفسار%20عن%20خدمات%20أبشر">اطلب الخدمة ←</a></article>
+<article class="service"><i class="bi bi-globe2"></i><h3><i class="bi bi-globe2"></i> خدمات إلكترونية عامة</h3><p>تنسيق ملفات وتعبئة نماذج وتحويل مستندات.</p><a href="https://wa.me/966538243481?text=أرغب%20بالخدمات%20الإلكترونية%20العامة">اطلب الخدمة ←</a></article>
 </div>
-<div class="contact"><div><h3>تحتاج خدمة؟ تواصل معنا</h3><p>للطلب والاستفسار عبر واتساب أو الاتصال.</p></div><div class="contact-actions"><a href="https://wa.me/966538243481" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> واتساب 0538243481</a><a href="tel:0538243481"><i class="bi bi-telephone"></i> اتصال</a></div></div>
+<div class="contact"><div><h3><i class="bi bi-chat-dots"></i> تحتاج خدمة؟ تواصل معنا</h3><p>للطلب والاستفسار عبر واتساب أو الاتصال.</p></div><div class="contact-actions"><a href="https://wa.me/966538243481" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> واتساب 0538243481</a><a href="tel:0538243481"><i class="bi bi-telephone"></i> اتصال</a></div></div>
 </section></main>
 <footer class="site-footer">
   <div class="footer-stats" aria-label="إحصائيات زوار الموقع">
@@ -169,7 +191,7 @@ footer{padding:18px 12px}
     <div class="footer-stat"><i class="bi bi-eye"></i><strong id="totalVisits">—</strong><span>إجمالي الزيارات</span></div>
   </div>
   <div id="visitorStatus" class="footer-status" role="status">جارٍ تحميل الإحصائيات…</div>
-  <div class="footer-copy">© <span id="year"></span> حاسبتي — جميع الحقوق محفوظة</div>
+  <div class="footer-copy"><i class="bi bi-lightning-charge-fill"></i> © <span id="year"></span> حاسبتي — جميع الحقوق محفوظة</div>
 </footer>
 <script>
 (function(){
